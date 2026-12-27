@@ -25,7 +25,7 @@
       if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
     })();
   </script>
-  <link rel="stylesheet" href="/_assets/styles.css?v=9B18043561E2F512">
+  <link rel="stylesheet" href="/_assets/styles.css?v=14A8D54D5E03EF90">
   <style id="site-css">/* Kenya's flag: black, red, white and green, as in the package's logo. */
 :root {
   --accent: #0a6b3b; --bg: #fff; --text: #141414;
@@ -115,6 +115,7 @@
           
           <h1>Get started</h1>
           <p class="lead">Install kpp2019, learn how its tables are laid out, and answer your first question about Kenya's population.</p>
+          <p class="byline"><span>Source: <a href="https://github.com/damurka/kpp2019/blob/HEAD/vignettes/articles/get-started.Rmd" target="_blank" rel="noopener"><code>vignettes/articles/get-started.Rmd</code></a></span></p>
           <div class="sec-actions page-actions">
         
         <button class="sec-act" data-action="copy-md" data-ctx="guide:articles/start-here/get-started"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg><span>Copy for LLM</span></button>
@@ -125,7 +126,7 @@
           <div class="md guide-body"><h2 id="install"><a class="anchor" href="#install" aria-hidden="true">#</a>Install</h2>
 <div class="tabs" data-tabs><div class="tab-list" role="tablist"><button class="tab active" role="tab" aria-selected="true" data-action="tab" data-tab="From CRAN">From CRAN</button><button class="tab" role="tab" aria-selected="false" tabindex="-1" data-action="tab" data-tab="The newest version">The newest version</button></div><div class="tab-panel" role="tabpanel" aria-label="From CRAN" data-panel="From CRAN"><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >install.packages(<span class="tok-str">&quot;kpp2019&quot;</span>)</pre></div></div></div><div class="tab-panel" role="tabpanel" aria-label="The newest version" data-panel="The newest version" hidden><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2</div><pre class="code-body" data-copy >install.packages(<span class="tok-str">&quot;pak&quot;</span>)
-pak::pak(<span class="tok-str">&quot;damurka/kpp2019&quot;</span>)</pre></div></div></div></div><p>There's nothing to download afterwards. The data is in the package, so it works without the internet.</p>
+pak::<a class="code-link" href="https://cran.r-project.org/web/packages/pak/refman/pak.html#topic+pak">pak</a>(<span class="tok-str">&quot;damurka/kpp2019&quot;</span>)</pre></div></div></div></div><p>There's nothing to download afterwards. The data is in the package, so it works without the internet.</p>
 <h2 id="look-at-the-data"><a class="anchor" href="#look-at-the-data" aria-hidden="true">#</a>Look at the data</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2</div><pre class="code-body" data-copy ><span class="tok-kw">library</span>(kpp2019)
@@ -205,8 +206,8 @@ plot(nairobi$year, nairobi$pop / <span class="tok-num">1e6</span>,
           <div class="toc-title">On this page</div><ul class="toc-list"><li class="l2"><a href="#install" data-toc="install">Install</a></li><li class="l2"><a href="#look-at-the-data" data-toc="look-at-the-data">Look at the data</a></li><li class="l2"><a href="#three-things-to-choose" data-toc="three-things-to-choose">Three things to choose</a></li><li class="l2"><a href="#which-table" data-toc="which-table">Which table?</a></li><li class="l2"><a href="#write-a-countys-name" data-toc="write-a-countys-name">Write a county&#39;s name</a></li><li class="l2"><a href="#draw-something" data-toc="draw-something">Draw something</a></li><li class="l2"><a href="#next" data-toc="next">Next</a></li></ul>
         </div></aside>
       </div></main></div>
-  <script src="/_assets/core-text.js?v=ED4B43B20CA8ACD3"></script>
-  <script src="/_assets/core.js?v=8D1B439A310C3DD0"></script>
-  <script src="/_assets/app.js?v=A3528F1679E1AB97"></script>
+  <script src="/_assets/core-text.js?v=BDDE697263AFC6A3"></script>
+  <script src="/_assets/core.js?v=26D113B238C60F1E"></script>
+  <script src="/_assets/app.js?v=E57CB63C5DE53915"></script>
 </body>
 </html>
