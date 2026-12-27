@@ -14,17 +14,3 @@ articles:
     contents:
       - about-the-numbers
       - population-projection
-
-# addresses from the old site
-redirects:
-  /articles/population-projection.html: /articles/understand-the-data/population-projection
-  /authors.html: /about/authors
-  /news/index.html: /changelog
-  /LICENSE.html: /about/license
-  /CODE_OF_CONDUCT.html: /about/code-of-conduct
-  /CONTRIBUTING.html: /about/contributing
-  /reference/components.html: /reference/components
-  /reference/pop1.html: /reference/pop1
-  /reference/pop5.html: /reference/pop5
-  /reference/kpp2019-package.html: /reference
-  /reference/kpp2019.html: /reference
