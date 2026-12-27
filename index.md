@@ -1,112 +1,115 @@
-# kpp2019: Kenya Population Projections
+# Kenya's population projections, 2020 to 2045
 
-## Overview
+An R package with Kenya's population projections for the country and its 47 counties, by age and sex, from the 2019 census.
 
-The `kpp2019` package provides key dataset for population projections in
-Kenya from 2020 to 2045. The data are based on the **2019 Kenya
-Population and Housing Census** and subsequent projections made by the
-**Kenya National Bureau of Statistics (KNBS)**. This package is
-developed independently by a third party to make this valuable data more
-accessible for researchers, policy-makers, and planners who are
-interested in Kenya’s demographic trends over the next few decades.
+## Kenya's population, from 2020 to **2045**
 
-The data presented in this package offer insights into population
-growth, demographic composition, and migration patterns across Kenyan
-counties, which are essential for designing policies, allocating
-resources, and monitoring national development goals.
+The projections made from the 2019 census, ready to use in R: the country and all 47 counties, by age and sex.
 
-## Disclaimer
+- [Get started](https://kpp2019.damurka.com/articles/start-here/get-started.md)
+- [See the datasets](https://kpp2019.damurka.com/reference.md)
 
-This package was developed independently and is not affiliated with or
-endorsed by the Kenya National Bureau of Statistics (KNBS) or any other
-governmental organization. The data provided here are based on publicly
-available projections published by KNBS. For more detailed information
-and official documentation, please refer to the original source provided
-in the “Data Sources” section below.
+![Kenya's projected population in millions: 48.8 in 2020, 53.3 in 2025, 57.8 in 2030, 62.2 in 2035, 66.3 in 2040 and 70.2 in 2045](https://kpp2019.damurka.com/images/growth.svg)
 
-## Installation
+- **70.2 million** people in 2045, which is 44% more than in 2020
+- **27% children** under 15 in 2045, down from 37% in 2020
+- **6.4 million** people aged 60 or over in 2045, up from 2.7 million
 
-You can install the released version of kpp2019 from
-[CRAN](https://CRAN.R-project.org) with:
+## More people, and older
 
-``` r
+The number of children hardly changes. Most of the growth is in people aged 25 and over.
 
+![People in each age group in 2020 and 2045. The groups under 15 barely change, and every group from 25 up grows a lot](https://kpp2019.damurka.com/images/ages-light.svg#light)
+![People in each age group in 2020 and 2045. The groups under 15 barely change, and every group from 25 up grows a lot](https://kpp2019.damurka.com/images/ages-dark.svg#dark)
+
+## Ask your own questions
+
+Install the package once, then load it:
+
+```r
 install.packages("kpp2019")
-```
-
-You can install the development version of kpp2019 from
-[GitHub](https://github.com/) with:
-
-``` r
-
-# install.packages("pak")
-pak::pak("damurka/kpp2019")
-```
-
-## Usage
-
-After installation, you can load the datasets and start exploring
-Kenya’s population projections.
-
-``` r
-
-# Load the package
 library(kpp2019)
-
-# Load a dataset
-data("pop1")
-
-# View the first few rows
-head(pop1)
-#>   county age year gender     pop
-#> 1  Kenya 0-4 2020   Male 3123737
-#> 2  Kenya 0-4 2020 Female 3156282
-#> 3  Kenya 0-4 2020  Total 6280019
-#> 4  Kenya 0-4 2021   Male 3143314
-#> 5  Kenya 0-4 2021 Female 3147353
-#> 6  Kenya 0-4 2021  Total 6290667
 ```
 
-## Dataset
+#### Largest counties
 
-### 1. `pop1`: Base and Projected Age Distributions in Kenya (2020-2035, Annual Increments)
+Which counties will have the most people in 2045?
 
-This dataset provides annual population projections by county, age
-group, and gender for the period 2020 to 2035.
+```r
+counties <- subset(pop5, year == 2045 & age == "All Ages" &
+  gender == "Total" & county != "Kenya", c(county, pop))
 
-### 2. `pop5`: Base and Projected Age Distributions in Kenya (2020-2045, Five-Year Increments)
+head(counties[order(-counties$pop), ], 5)
+```
 
-This dataset provides population projections for every five years
-between 2020 and 2045.
+```output
+            county     pop
+15552 Nairobi City 6180029
+7452        Kiambu 3717358
+10692       Nakuru 3371874
+12312     Kakamega 2654106
+12960      Bungoma 2264762
+```
 
-### 3. `components`: Components of Population Change in Kenya (2020-2045)
+#### Children
 
-This dataset contains the components of population change over five-year
-periods, including births, deaths, natural increase, and net migration.
-It also includes rates such as crude birth rate (CBR) and crude death
-rate (CDR).
+What percentage of people are under 15?
 
-## Data Sources
+```r
+kenya <- subset(pop5, county == "Kenya" & gender == "Total")
+everyone <- subset(kenya, age == "All Ages")
+children <- subset(kenya, age %in% c("0-4", "5-9", "10-14"))
 
-The data used in this package comes from the **Kenya National Bureau of
-Statistics (KNBS)**, specifically the **2019 Kenya Population and
-Housing Census** and the related population projections. The original
-datasets and reports can be accessed from the KNBS website: - [2019
-Kenya Population and Housing Census Analytical Report on Population
-Projections](https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Analytical-Report-on-Population-Projections.pdf)
+share <- tapply(children$pop, children$year, sum) / everyone$pop
+round(100 * share)
+```
 
-## License
+```output
+2020 2025 2030 2035 2040 2045 
+  37   35   33   30   29   27
+```
 
-This package and its data are licensed under the Creative Commons
-Attribution 4.0 International License. While the data are sourced from
-KNBS, this package was developed independently, and appropriate
-attribution should be given when using the data.
+#### Births
 
-## Contributing
+How many births are there a year, for every 1,000 people?
 
-If you’d like to contribute to the development of kpp2019, please read
-[these guidelines](https://kpp2019.damurka.com/CONTRIBUTING.html).
+```r
+rates <- subset(components, county == "Kenya" & component == "CBR")
 
-Please note that the kpp2019 project is released with a [Contributor
-Code of Conduct](https://kpp2019.damurka.com/CODE_OF_CONDUCT.html). By
-contributing to this project, you agree to abide by its terms.
+data.frame(years = rates$year, births = round(rates$value, 1))
+```
+
+```output
+    years births
+1 2020-25   25.1
+2 2026-30   23.2
+3 2031-35   21.6
+4 2036-40   20.1
+5 2041-45   18.8
+```
+
+## Choose a dataset
+
+- [pop1: every year](https://kpp2019.damurka.com/reference/pop1.md): People by county, age and sex, for each year from 2020 to 2035. 41,472 rows.
+- [pop5: every five years](https://kpp2019.damurka.com/reference/pop5.md): People by county, age and sex, from 2020 to 2045. 15,552 rows.
+- [components: why it changes](https://kpp2019.damurka.com/reference/components.md): Births, deaths, natural increase and migration, with their rates. 1,920 rows.
+
+## Do more with it
+
+- [Recipes](https://kpp2019.damurka.com/articles/start-here/recipes.md): Age pyramids, fastest-growing counties, people of school age.
+- [Work out coverage](https://kpp2019.damurka.com/articles/start-here/coverage.md): Turn your own counts into percentages.
+- [About the numbers](https://kpp2019.damurka.com/articles/understand-the-data/about-the-numbers.md): How they were checked, and what they can't tell you.
+
+## About the data
+
+| | |
+|---|---|
+| **Source** | Kenya National Bureau of Statistics (KNBS), [2019 census report on population projections](https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Analytical-Report-on-Population-Projections.pdf) |
+| **Places** | Kenya and its 47 counties |
+| **Method** | Cohort-component. [How it works](https://kpp2019.damurka.com/articles/understand-the-data/population-projection.md) |
+| **Migration** | Projected as zero for the whole country |
+| **License** | [CC BY 4.0](https://kpp2019.damurka.com/about/license.md): use it for anything, and [cite it](https://kpp2019.damurka.com/about/citation.md) |
+
+> **Note**
+>
+> This package is made independently. KNBS and the government of Kenya don't run or endorse it.

@@ -1,0 +1,1780 @@
+# kpp2019
+
+Base URL: `https://kpp2019.damurka.com`
+
+
+# Kenya's population projections, 2020 to 2045
+
+An R package with Kenya's population projections for the country and its 47 counties, by age and sex, from the 2019 census.
+
+## Kenya's population, from 2020 to **2045**
+
+The projections made from the 2019 census, ready to use in R: the country and all 47 counties, by age and sex.
+
+- [Get started](https://kpp2019.damurka.com/articles/start-here/get-started.md)
+- [See the datasets](https://kpp2019.damurka.com/reference.md)
+
+![Kenya's projected population in millions: 48.8 in 2020, 53.3 in 2025, 57.8 in 2030, 62.2 in 2035, 66.3 in 2040 and 70.2 in 2045](https://kpp2019.damurka.com/images/growth.svg)
+
+- **70.2 million** people in 2045, which is 44% more than in 2020
+- **27% children** under 15 in 2045, down from 37% in 2020
+- **6.4 million** people aged 60 or over in 2045, up from 2.7 million
+
+## More people, and older
+
+The number of children hardly changes. Most of the growth is in people aged 25 and over.
+
+![People in each age group in 2020 and 2045. The groups under 15 barely change, and every group from 25 up grows a lot](https://kpp2019.damurka.com/images/ages-light.svg#light)
+![People in each age group in 2020 and 2045. The groups under 15 barely change, and every group from 25 up grows a lot](https://kpp2019.damurka.com/images/ages-dark.svg#dark)
+
+## Ask your own questions
+
+Install the package once, then load it:
+
+```r
+install.packages("kpp2019")
+library(kpp2019)
+```
+
+#### Largest counties
+
+Which counties will have the most people in 2045?
+
+```r
+counties <- subset(pop5, year == 2045 & age == "All Ages" &
+  gender == "Total" & county != "Kenya", c(county, pop))
+
+head(counties[order(-counties$pop), ], 5)
+```
+
+```output
+            county     pop
+15552 Nairobi City 6180029
+7452        Kiambu 3717358
+10692       Nakuru 3371874
+12312     Kakamega 2654106
+12960      Bungoma 2264762
+```
+
+#### Children
+
+What percentage of people are under 15?
+
+```r
+kenya <- subset(pop5, county == "Kenya" & gender == "Total")
+everyone <- subset(kenya, age == "All Ages")
+children <- subset(kenya, age %in% c("0-4", "5-9", "10-14"))
+
+share <- tapply(children$pop, children$year, sum) / everyone$pop
+round(100 * share)
+```
+
+```output
+2020 2025 2030 2035 2040 2045 
+  37   35   33   30   29   27
+```
+
+#### Births
+
+How many births are there a year, for every 1,000 people?
+
+```r
+rates <- subset(components, county == "Kenya" & component == "CBR")
+
+data.frame(years = rates$year, births = round(rates$value, 1))
+```
+
+```output
+    years births
+1 2020-25   25.1
+2 2026-30   23.2
+3 2031-35   21.6
+4 2036-40   20.1
+5 2041-45   18.8
+```
+
+## Choose a dataset
+
+- [pop1: every year](https://kpp2019.damurka.com/reference/pop1.md): People by county, age and sex, for each year from 2020 to 2035. 41,472 rows.
+- [pop5: every five years](https://kpp2019.damurka.com/reference/pop5.md): People by county, age and sex, from 2020 to 2045. 15,552 rows.
+- [components: why it changes](https://kpp2019.damurka.com/reference/components.md): Births, deaths, natural increase and migration, with their rates. 1,920 rows.
+
+## Do more with it
+
+- [Recipes](https://kpp2019.damurka.com/articles/start-here/recipes.md): Age pyramids, fastest-growing counties, people of school age.
+- [Work out coverage](https://kpp2019.damurka.com/articles/start-here/coverage.md): Turn your own counts into percentages.
+- [About the numbers](https://kpp2019.damurka.com/articles/understand-the-data/about-the-numbers.md): How they were checked, and what they can't tell you.
+
+## About the data
+
+| | |
+|---|---|
+| **Source** | Kenya National Bureau of Statistics (KNBS), [2019 census report on population projections](https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Analytical-Report-on-Population-Projections.pdf) |
+| **Places** | Kenya and its 47 counties |
+| **Method** | Cohort-component. [How it works](https://kpp2019.damurka.com/articles/understand-the-data/population-projection.md) |
+| **Migration** | Projected as zero for the whole country |
+| **License** | [CC BY 4.0](https://kpp2019.damurka.com/about/license.md): use it for anything, and [cite it](https://kpp2019.damurka.com/about/citation.md) |
+
+> **Note**
+>
+> This package is made independently. KNBS and the government of Kenya don't run or endorse it.
+
+
+# Articles
+
+
+## Start here
+
+- [Get started](https://kpp2019.damurka.com/articles/start-here/get-started.md): Install kpp2019, learn how its tables are laid out, and answer your first question about Kenya's population.
+- [Recipes](https://kpp2019.damurka.com/articles/start-here/recipes.md): Short pieces of R for common questions about Kenya's population, with their results. Copy one and change the county or the year.
+- [Work out coverage](https://kpp2019.damurka.com/articles/start-here/coverage.md): Join Kenya's population projections to your own county data, to turn counts into coverage or rates.
+
+## Understand the data
+
+- [About the numbers](https://kpp2019.damurka.com/articles/understand-the-data/about-the-numbers.md): Where kpp2019's numbers come from, how they were checked against KNBS's workbook, and what they can't tell you.
+- [How population projections are done](https://kpp2019.damurka.com/articles/understand-the-data/population-projection.md): How KNBS works out Kenya's future population from births, deaths and movement, with the cohort-component method.
+
+
+# Start here
+
+
+- [Get started](https://kpp2019.damurka.com/articles/start-here/get-started.md)
+- [Recipes](https://kpp2019.damurka.com/articles/start-here/recipes.md)
+- [Work out coverage](https://kpp2019.damurka.com/articles/start-here/coverage.md)
+
+
+# Get started
+
+Install kpp2019, learn how its tables are laid out, and answer your first question about Kenya's population.
+
+## Install
+
+#### From CRAN
+
+```r
+install.packages("kpp2019")
+```
+
+#### The newest version
+
+```r
+install.packages("pak")
+pak::pak("damurka/kpp2019")
+```
+
+There's nothing to download afterwards. The data is in the package, so it works without the internet.
+
+## Look at the data
+
+``` r
+library(kpp2019)
+head(pop5)
+```
+
+```output
+  county age year gender     pop
+1  Kenya 0-4 2020   Male 3123737
+2  Kenya 0-4 2020 Female 3156282
+3  Kenya 0-4 2020  Total 6280019
+4  Kenya 0-4 2025   Male 3221623
+5  Kenya 0-4 2025 Female 3111637
+6  Kenya 0-4 2025  Total 6333261
+```
+
+Each row is one group of people: a county, an age group, a year and a gender. `pop` is how many there are.
+
+## Three things to choose
+
+Most mistakes come from forgetting one of these. The totals are rows in the same table, so adding up a whole column counts people more than once.
+
+- **Where** `county`: one of the 47 counties, or `"Kenya"` for the whole country
+- **Age** `age`: one group such as `"0-4"`, or `"All Ages"`
+- **Gender** `gender`: `"Female"`, `"Male"`, or `"Total"` for both
+
+How many people will live in Kenya in 2030?
+
+``` r
+subset(pop5, county == "Kenya" & age == "All Ages" & gender == "Total" & year == 2030)$pop
+```
+
+```output
+[1] 57811161
+```
+
+> **Don't add up everything**
+>
+> This counts each person **eight** times, because it adds totals to the parts they're made of:
+>
+>
+> ``` r
+> sum(pop5$pop[pop5$year == 2030]) / 57811161
+> ```
+>
+> ```output
+> [1] 7.999999
+> ```
+
+## Which table?
+
+```mermaid
+flowchart TD
+  A{What do you want to know?} -->|How many people| B{Which years?}
+  A -->|Births, deaths or migration| C[components]
+  B -->|Each year to 2035| D[pop1]
+  B -->|Up to 2045| E[pop5]
+```
+
+`pop1` and `pop5` have the same columns, so code for one works with the other.
+
+## Write a county's name
+
+Names are written as KNBS writes them. A few that catch people out:
+
+| Use | Not |
+|---|---|
+| `"Nairobi City"` | Nairobi |
+| `"Murang'a"` | Muranga |
+| `"Taita-Taveta"` | Taita Taveta |
+| `"Tharaka-Nithi"` | Tharaka Nithi |
+| `"Trans-Nzoia"` | Trans Nzoia |
+| `"Elgeyo-Marakwet"` | Elgeyo Marakwet |
+
+A name that's wrong gives you an empty table, not an error. To look for one:
+
+``` r
+grep("nairobi", levels(pop5$county), value = TRUE, ignore.case = TRUE)
+```
+
+```output
+[1] "Nairobi City"
+```
+
+## Draw something
+
+``` r
+nairobi <- subset(pop5, county == "Nairobi City" & age == "All Ages" & gender == "Total")
+
+plot(nairobi$year, nairobi$pop / 1e6,
+  type = "b", pch = 19, col = "#0a6b3b", bty = "l",
+  xlab = "", ylab = "People (millions)", main = "Nairobi City")
+```
+
+![A line showing Nairobi City growing from 4.5 million people in 2020 to 6.2 million in 2045](</vignettes/articles/figure/get-started/unnamed-chunk-6-1.png>)
+
+## Next
+
+- [Recipes](https://kpp2019.damurka.com/articles/start-here/recipes.md): Age pyramids, fastest-growing counties, and people of school age.
+- [Work out coverage](https://kpp2019.damurka.com/articles/start-here/coverage.md): Use the numbers as the bottom of a percentage.
+- [About the numbers](https://kpp2019.damurka.com/articles/understand-the-data/about-the-numbers.md): Where they come from, and what they can't tell you.
+
+
+# Recipes
+
+Short pieces of R for common questions about Kenya's population, with their results. Copy one and change the county or the year.
+
+Every recipe uses these packages:
+
+``` r
+library(kpp2019)
+library(dplyr)
+library(ggplot2)
+```
+
+## Draw an age pyramid
+
+Women on one side, men on the other. Making the men's numbers negative puts them on the left:
+
+``` r
+pop5 |>
+  filter(county == "Kenya", year == 2045, gender != "Total", age != "All Ages") |>
+  mutate(people = ifelse(gender == "Male", -pop, pop) / 1e6) |>
+  ggplot(aes(people, age, fill = gender)) +
+  geom_col(width = 0.9) +
+  scale_x_continuous(labels = abs) +
+  scale_fill_manual(values = c(Female = "#0a6b3b", Male = "#b8792a")) +
+  labs(x = "People (millions)", y = NULL, fill = NULL, title = "Kenya in 2045") +
+  theme_minimal()
+```
+
+![An age pyramid for Kenya in 2045, widest between ages 15 and 40](</vignettes/articles/figure/recipes/unnamed-chunk-3-1.png>)
+
+## Find the fastest-growing counties
+
+``` r
+growth <- pop5 |>
+  filter(county != "Kenya", age == "All Ages", gender == "Total", year %in% c(2020, 2045)) |>
+  summarise(percent = 100 * (pop[year == 2045] / pop[year == 2020] - 1), .by = county) |>
+  arrange(desc(percent))
+
+head(growth, 5)
+```
+
+```output
+# A tibble: 5 × 2
+  county     percent
+  <fct>        <dbl>
+1 Samburu       83.8
+2 Tana River    81.2
+3 Narok         79.1
+4 Lamu          76.5
+5 Wajir         75.1
+```
+
+And the slowest:
+
+``` r
+tail(growth, 5)
+```
+
+```output
+# A tibble: 5 × 2
+  county    percent
+  <fct>       <dbl>
+1 Machakos     20.2
+2 Kirinyaga    19.2
+3 Kisii        17.5
+4 Vihiga       17.4
+5 Nyamira      11.9
+```
+
+## Count people of school age
+
+The groups are five years wide, so take the ones that fit best. For ages 5 to 14:
+
+``` r
+pop1 |>
+  filter(county == "Turkana", age %in% c("5-9", "10-14"), gender == "Total") |>
+  summarise(children = round(sum(pop)), .by = year) |>
+  head()
+```
+
+```output
+# A tibble: 6 × 2
+   year children
+  <int>    <dbl>
+1  2020   285898
+2  2021   286948
+3  2022   287998
+4  2023   289048
+5  2024   290097
+6  2025   291147
+```
+
+## Count women aged 15 to 49
+
+This is the usual group for family planning and maternal health:
+
+``` r
+ages <- c("15-19", "20-24", "25-29", "30-34", "35-39", "40-44", "45-49")
+
+pop1 |>
+  filter(county == "Kisumu", year == 2027, gender == "Female", age %in% ages) |>
+  summarise(women = round(sum(pop)))
+```
+
+```output
+# A tibble: 1 × 1
+   women
+   <dbl>
+1 376218
+```
+
+## Compare counties
+
+``` r
+pop1 |>
+  filter(county %in% c("Kiambu", "Kisumu", "Mombasa", "Nakuru"), age == "All Ages", gender == "Total") |>
+  ggplot(aes(year, pop / 1e6, colour = county)) +
+  geom_line(linewidth = 1) +
+  labs(x = NULL, y = "People (millions)", colour = NULL) +
+  theme_minimal()
+```
+
+![Lines for Kiambu, Kisumu, Mombasa and Nakuru from 2020 to 2035. Kiambu and Nakuru are highest](</vignettes/articles/figure/recipes/unnamed-chunk-8-1.png>)
+
+## Work out the dependency ratio
+
+This is how many children and older people there are for every 100 people of working age:
+
+``` r
+young <- c("0-4", "5-9", "10-14")
+older <- c("65-69", "70-74", "75-79", "80+")
+
+pop5 |>
+  filter(county == "Kenya", gender == "Total", age != "All Ages") |>
+  summarise(
+    ratio = round(100 * sum(pop[age %in% c(young, older)]) / sum(pop[!age %in% c(young, older)])),
+    .by = year
+  )
+```
+
+```output
+# A tibble: 6 × 2
+   year ratio
+  <int> <dbl>
+1  2020    70
+2  2025    63
+3  2030    58
+4  2035    54
+5  2040    51
+6  2045    49
+```
+
+It falls as there are fewer children for each adult.
+
+## See who moves where
+
+`CNMR` is the people who move in each year, less those who leave, for every 1,000 people:
+
+``` r
+components |>
+  filter(component == "CNMR", year == "2020-25", county != "Kenya") |>
+  slice_max(abs(value), n = 12) |>
+  ggplot(aes(value, reorder(county, value), fill = value > 0)) +
+  geom_col(show.legend = FALSE) +
+  scale_fill_manual(values = c("#b8792a", "#0a6b3b")) +
+  labs(x = "People gained or lost each year, for every 1,000", y = NULL) +
+  theme_minimal()
+```
+
+![Bars of net migration. Kajiado gains the most people and Vihiga loses the most](</vignettes/articles/figure/recipes/unnamed-chunk-10-1.png>)
+
+## Put years side by side
+
+``` r
+pop5 |>
+  filter(county %in% c("Garissa", "Mandera", "Wajir"), age == "All Ages", gender == "Total") |>
+  mutate(pop = round(pop)) |>
+  tidyr::pivot_wider(id_cols = county, names_from = year, values_from = pop)
+```
+
+```output
+# A tibble: 3 × 7
+  county  `2020`  `2025`  `2030`  `2035`  `2040`  `2045`
+  <fct>    <dbl>   <dbl>   <dbl>   <dbl>   <dbl>   <dbl>
+1 Garissa 861201  970917 1075926 1175079 1267672 1353654
+2 Wajir   803882  915139 1037827 1164812 1289502 1407640
+3 Mandera 887280 1007207 1139779 1276744 1411270 1541077
+```
+
+## Save it for Excel
+
+```r
+write.csv(pop5, "kenya-population.csv", row.names = FALSE)
+```
+
+For an Excel file with a sheet for each table:
+
+```r
+writexl::write_xlsx(list(pop1 = pop1, pop5 = pop5, components = components), "kenya-population.xlsx")
+```
+
+
+# Work out coverage
+
+Join Kenya's population projections to your own county data, to turn counts into coverage or rates.
+
+A count alone doesn't say much. 40,000 women seen is a lot in Lamu and very few in Nairobi. Dividing by the people who live there makes counties comparable:
+
+$$
+\text{coverage} = \frac{\text{people reached}}{\text{people who should be reached}} \times 100
+$$
+
+kpp2019 gives you the number at the bottom.
+
+### 1. Have your counts ready
+You need one row for each county and year. These are made up:
+
+``` r
+library(kpp2019)
+library(dplyr)
+
+seen <- tibble(
+  county = c("Lamu", "Kisumu", "Nairobi"),
+  year = 2025,
+  women = c(9200, 101000, 402000)
+)
+```
+
+### 2. Find who should be reached
+Here, women aged 25 to 49:
+
+``` r
+target <- pop1 |>
+  filter(gender == "Female", age %in% c("25-29", "30-34", "35-39", "40-44", "45-49")) |>
+  summarise(target = sum(pop), .by = c(county, year)) |>
+  mutate(county = as.character(county))
+```
+
+### 3. Check that the names match
+`anti_join()` shows the rows that won't find a partner:
+
+``` r
+anti_join(seen, target, by = c("county", "year"))
+```
+
+```output
+# A tibble: 1 × 3
+  county   year  women
+  <chr>   <dbl>  <dbl>
+1 Nairobi  2025 402000
+```
+
+KNBS writes Nairobi as `Nairobi City`. Change yours to match:
+
+``` r
+seen$county[seen$county == "Nairobi"] <- "Nairobi City"
+```
+
+### 4. Join and divide
+
+``` r
+seen |>
+  left_join(target, by = c("county", "year")) |>
+  mutate(target = round(target), coverage = round(100 * women / target, 1))
+```
+
+```output
+# A tibble: 3 × 5
+  county        year  women target coverage
+  <chr>        <dbl>  <dbl>  <dbl>    <dbl>
+1 Lamu          2025   9200  25850     35.6
+2 Kisumu        2025 101000 226148     44.7
+3 Nairobi City  2025 402000 957182     42
+```
+
+## If you get more than 100%
+
+It happens, and it doesn't always mean a mistake:
+
+- People come from other counties to be seen
+- The same person is counted at two visits
+- Your count includes ages outside your target
+- The real population isn't what was projected
+
+## For data by month or quarter
+
+The projection is for a year. For a part of a year, take that part of the target when each person should be reached once a year:
+
+```r
+mutate(target_so_far = target * months / 12)
+```
+
+> **Working with cancer screening?**
+>
+> The [cancerscreening](https://cancerscreening.damurka.com) package already does all this, with the national targets.
+
+
+# Understand the data
+
+
+- [About the numbers](https://kpp2019.damurka.com/articles/understand-the-data/about-the-numbers.md)
+- [How population projections are done](https://kpp2019.damurka.com/articles/understand-the-data/population-projection.md)
+
+
+# About the numbers
+
+Where kpp2019's numbers come from, how they were checked against KNBS's workbook, and what they can't tell you.
+
+## Where they come from
+
+The Kenya National Bureau of Statistics (KNBS) counted everyone in 2019, then worked out how the population should change. This package has the numbers from that report's workbook, laid out for R. [How KNBS makes a projection](https://kpp2019.damurka.com/articles/understand-the-data/population-projection.md)
+
+| Table | Years |
+|---|---|
+| `pop5` | Every five years, 2020 to 2045 |
+| `pop1` | Every year, 2020 to 2035 |
+| `components` | Five periods, 2020 to 2045 |
+
+## The years in between
+
+KNBS works out the population every five years. For the years in between, it draws a straight line:
+
+``` r
+kenya <- subset(pop1, county == "Kenya" & age == "All Ages" & gender == "Total")
+
+diff(kenya$pop[kenya$year %in% 2025:2030])
+```
+
+```output
+[1] 896036.4 896036.4 896036.4 896036.4 896036.4
+```
+
+The same number of people is added each year.
+
+> **What this means for you**
+>
+> Use `pop1` for a target or a rate in any year. Don't use it to ask which single year grew fastest: within each five years, they all grow the same.
+
+## Why there are decimals
+
+``` r
+subset(pop5, county == "Lamu" & age == "80+" & gender == "Total" & year == 2030)$pop
+```
+
+```output
+[1] 1864.444
+```
+
+Nobody is 0.4 of a person. A projection is a calculation, and the package keeps KNBS's numbers as they are, so your sums come out right. Round at the end:
+
+```r
+round(sum(rows$pop))
+```
+
+## What was checked
+
+Every number was compared with KNBS's workbook. They're all the same, except one.
+
+For women aged 80 and over in Busia, in 2030, the workbook has 5,799 in two places and 3,120 in a third. The package uses 5,799, because it fits the total.
+
+These are also true:
+
+- Women and men add up to the total
+- The age groups add up to `All Ages`
+- Births, less deaths, plus migration is how much each county grows
+
+## Women and men, by county and for Kenya
+
+Add up the 47 counties and you get Kenya's total. For women or men alone, you don't:
+
+``` r
+people <- subset(pop5, age == "All Ages" & year == 2045)
+counties <- subset(people, county != "Kenya")
+kenya <- subset(people, county == "Kenya")
+
+data.frame(
+  gender = kenya$gender,
+  kenya = round(kenya$pop),
+  counties = round(tapply(counties$pop, counties$gender, sum)[as.character(kenya$gender)])
+)
+```
+
+```output
+       gender    kenya counties
+Male     Male 34845841 34589962
+Female Female 35334102 35589964
+Total   Total 70179943 70179926
+```
+
+It's the same in KNBS's workbook. The gap starts with children born after 2020: the country's numbers have more boys than the counties' do. By 2045 it's under 1% of all women or men, and close to 2% of young children. In 2020 there's no real gap.
+
+> **Choose one and stay with it**
+>
+> For all of Kenya, use the `"Kenya"` rows. Don't mix them with a sum of counties when you look at women or men.
+
+## What they can't tell you
+
+- **No sub-counties** The smallest place is a county
+- **No single ages** The groups are five years wide, and end with `80+`
+- **No town or village** There's no split between urban and rural
+
+They're also a projection, not a count. They say what happens if births, deaths and movement go as KNBS expects. A drought, an epidemic or a new policy can change that, and the further ahead, the less sure they are.
+
+> **Moving in and out of Kenya**
+>
+> For the whole country, migration is projected as zero. Between counties it isn't: people move from Vihiga to Nairobi, for example.
+
+## Questions
+
+**Which one do I quote in a report?**
+
+Any of them, with the source. Say *projected*, and give the census it comes from: "Kenya's population is projected to reach 57.8 million in 2030 (KNBS, 2019 census)."
+
+**Do pop1 and pop5 agree?**
+
+Yes, in the years they share: 2020, 2025, 2030 and 2035.
+
+**Will the numbers change?**
+
+Only if KNBS corrects them, or if a mistake is found here. The changelog, under **About**, would say so. The next census will bring a new projection.
+
+**May I use this at work?**
+
+Yes, for anything, as long as you say where it came from. The license is CC BY 4.0.
+
+
+# How population projections are done
+
+How KNBS works out Kenya's future population from births, deaths and movement, with the cohort-component method.
+
+Counties need to know how many people to plan for: how many children will need a school, and how many mothers a clinic. A **projection** works that out from what is known today.
+
+KNBS uses the **cohort-component method**. A cohort is a group of people born around the same time. The components are the three things that change its size.
+
+- **Births** add people at age 0
+- **Deaths** take people away at every age
+- **Migration** moves people in or out
+
+## Step by step
+
+```mermaid
+flowchart TD
+  A[People in 2020<br>by age and sex] --> B[Take away<br>deaths]
+  B --> C[Add people who move in,<br>take away those who leave]
+  C --> D[Everyone is<br>5 years older]
+  D --> E[Add the babies born<br>in those 5 years]
+  E --> F[People in 2025]
+  F -.->|Again, for 2030| B
+```
+
+Each round moves everybody up one age group. Someone in the `20-24` group in 2020 is in `25-29` in 2025.
+
+## In numbers
+
+$$
+P_{t+n} = P_t + B_t - D_t + M_t
+$$
+
+| | |
+|---|---|
+| $P_{t+n}$ | People at the end |
+| $P_t$ | People at the start |
+| $B_t$ | Births in those years |
+| $D_t$ | Deaths in those years |
+| $M_t$ | People who moved in, less those who left |
+
+You can check it with the package's own data. Start with 2025, and add what changes by 2030:
+
+``` r
+start <- subset(pop5, county == "Kenya" & year == 2025 & age == "All Ages" & gender == "Total")$pop
+change <- subset(components, county == "Kenya" & year == "2026-30")
+part <- function(name) change$value[change$component == name]
+
+end <- start + part("Births") - part("Deaths") + part("Net Mig.")
+round(end)
+```
+
+```output
+[1] 57811161
+```
+
+That's the number in `pop5` for 2030:
+
+``` r
+round(subset(pop5, county == "Kenya" & year == 2030 & age == "All Ages" & gender == "Total")$pop)
+```
+
+```output
+[1] 57811161
+```
+
+**Where do births and deaths come from?**
+
+From rates, applied to each age group.
+
+**Births** depend on how many women there are at each age, and how many children women of that age have:
+
+$$
+B_t = \sum_{x} f_x P_{x,t}
+$$
+
+Here $f_x$ is the fertility rate for women in age group $x$, and $P_{x,t}$ is how many women there are in it.
+
+**Deaths** use the death rate at each age, $m_x$, for everybody:
+
+$$
+D_t = \sum_{x} m_x P_{x,t}
+$$
+
+**Migration** is people who arrive, less people who leave:
+
+$$
+M_t = I_t - E_t
+$$
+
+## What KNBS needs to begin
+
+| What | Where from |
+|---|---|
+| People by age and sex | The 2019 census |
+| Children per woman, by age | The census and surveys |
+| Deaths, by age and sex | The census and surveys |
+| Movement | Zero for the whole of Kenya. Between counties, people do move |
+
+## What came out
+
+![Three lines from 2020 to 2045. All ages rises from 49 to 70 million. Ages 15 to 24 stay near 10 to 12 million. Ages 60 and over rise from 2.7 to 6.4 million](</vignettes/articles/figure/population-projection/unnamed-chunk-4-1.png>)
+
+- Everyone: from **48.8 million** in 2020 to **70.2 million** in 2045
+- Young people aged 15 to 24: from **10.4** to **12.3 million**
+- People aged 60 or over: from **2.7** to **6.4 million**
+
+A projection is only as good as the rates it starts from. [What these numbers can't tell you](https://kpp2019.damurka.com/articles/understand-the-data/about-the-numbers.md#what-they-cant-tell-you)
+
+
+# Reference
+
+
+| Topic | Description |
+|---|---|
+| [`components`](./components.md) | Components of Population Change in Kenya (2020-2045) |
+| [`pop1`](./pop1.md) | Base and Projected Age Distributions in Kenya (2020-2035, Annual Increments) |
+| [`pop5`](./pop5.md) | Base and Projected Age Distributions in Kenya (2020-2045, Five-Year Increments) |
+
+
+# Components of Population Change in Kenya (2020-2045)
+
+
+This dataset provides components of population change in Kenya over several 5-year projection periods from 2020 to 2045. The dataset includes key demographic components such as births, deaths, natural increase, and migration, along with related population rates such as crude birth rate, crude death rate, natural increase rate, and net migration rate. The data is structured for each projection period.
+
+## Usage
+
+```r
+components
+```
+
+## Format
+
+A data frame with 1,920 rows and 4 variables:
+
+- **county**: Name of the county (factor).
+- **component**: The demographic component being measured (factor). Possible values include:
+
+  - **Births**: The total number of births during the projection period.
+  - **Deaths**: The total number of deaths during the projection period.
+  - **Nat. Inc.**: Natural Increase: the difference between births and deaths during the projection period.
+  - **Net Mig.**: Net Migration: the net number of people entering or leaving Kenya during the projection period (immigrants minus emigrants).
+  - **CBR**: Crude Birth Rate: the number of births per 1,000 population per year during the projection period.
+  - **CDR**: Crude Death Rate: the number of deaths per 1,000 population per year during the projection period.
+  - **CNIR**: Crude Natural Increase Rate: the difference between the crude birth rate and crude death rate, representing natural population growth per 1,000 population per year.
+  - **CNMR**: Crude Net Migration Rate: the net migration rate, representing the net number of migrants per 1,000 population per year.
+- **year**: The 5-year projection period (factor). Possible values are "2020-25", "2026-30", "2031-35", "2036-40", and "2041-45".
+- **value**: The numeric value associated with the component for the specific projection period (numeric).
+
+## Details
+
+This dataset captures various components of population change for Kenya from 2020 to 2045. It allows users to analyze demographic changes over time, including the impacts of births, deaths, migration, and natural increase on population size. The rates, such as the crude birth rate (CBR) and crude death rate (CDR), provide insights into demographic trends per 1,000 population.
+
+`value` is kept at the full decimal precision published by KNBS (these are cohort-component projections, not rounded figures); round it yourself if whole-number figures are needed.
+
+**Components Explained**:
+
+- **Births**: Total births during the projection period.
+- **Deaths**: Total deaths during the projection period.
+- **Natural Increase (Nat. Inc.)**: Difference between births and deaths.
+- **Net Migration (Net Mig.)**: Net migration (immigrants minus emigrants) during the projection period.
+- **Crude Birth Rate (CBR)**: Births per 1,000 people per year.
+- **Crude Death Rate (CDR)**: Deaths per 1,000 people per year.
+- **Crude Natural Increase Rate (CNIR)**: Natural increase per 1,000 people per year (CBR minus CDR).
+- **Crude Net Migration Rate (CNMR)**: Net migration per 1,000 people per year.
+
+## Source
+
+Kenya National Bureau of Statistics (2023). *2019 Kenya Population and Housing Census Analytical Report on Population Projections*. Retrieved from [knbs.or.ke](<https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Analytical-Report-on-Population-Projections.pdf>).
+
+## Examples
+
+``` r
+data(components)
+head(components)
+```
+
+```output
+  county component    year   value
+1  Kenya    Births 2020-25 6404408
+2  Kenya    Births 2026-30 6460085
+3  Kenya    Births 2031-35 6475904
+4  Kenya    Births 2036-40 6461490
+5  Kenya    Births 2041-45 6418919
+6  Kenya    Deaths 2020-25 1890966
+```
+
+``` r
+summary(components)
+```
+
+```output
+             county       component        year         value          
+ Baringo        :  40   Births :240   2020-25:384   Min.   : -29286.3  
+ Bomet          :  40   CBR    :240   2026-30:384   1st Qu.:      6.4  
+ Bungoma        :  40   CDR    :240   2031-35:384   Median :     21.4  
+ Busia          :  40   CNIR   :240   2036-40:384   Mean   :  67132.2  
+ Elgeyo-Marakwet:  40   CNMR   :240   2041-45:384   3rd Qu.:  50576.3  
+ Embu           :  40   Deaths :240                 Max.   :6475903.7  
+ (Other)        :1680   (Other):480
+```
+
+``` r
+# Example: Plot the number of births over the projection periods for Kenya
+if (requireNamespace("ggplot2", quietly = TRUE) &&
+    requireNamespace("dplyr", quietly = TRUE)) {
+  library(ggplot2)
+  library(dplyr)
+  births <- components %>%
+    filter(component == "Births", county == 'Kenya')
+  ggplot(births, aes(x = factor(year, ordered = TRUE), y = value, group = county)) +
+    geom_line() +
+    geom_point() +
+    labs(
+      title = "Projected Births in Kenya (2020-2045)",
+      x = "Projection Period",
+      y = "Number of Births"
+    ) +
+    theme_minimal()
+}
+```
+
+```output
+
+Attaching package: 'dplyr'
+The following objects are masked from 'package:stats':
+
+    filter, lag
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+```
+
+![plot of chunk unnamed-chunk-1](https://kpp2019.damurka.com/man/examples/components-unnamed-chunk-1-1.png)
+
+
+# Base and Projected Age Distributions in Kenya (2020-2035, Annual Increments)
+
+
+This dataset provides base and projected population distributions by county, age group, gender, and year for Kenya from 2020 to 2035 in **annual increments**. It includes population estimates derived from the 2019 Kenya Population and Housing Census and subsequent projections by the Kenya National Bureau of Statistics (KNBS).
+
+## Usage
+
+```r
+pop1
+```
+
+## Format
+
+A data frame with 41,472 rows and 5 variables:
+
+- **county**: Name of the county in Kenya
+- **age**: Age group in 5-year intervals (e.g., "0-4", "5-9", ..., "80+")
+- **year**: Year of the population estimate
+- **gender**: Gender category ("Male", "Female", or "Total")
+- **pop**: Estimated population for the specified county, age group, gender, and year
+
+## Details
+
+The `pop1` dataset can be used to analyse demographic trends, plan resource allocation, and study population dynamics in Kenya over the specified years. The projections take into account factors such as fertility rates, mortality rates, and migration patterns. The age groups are provided in 5-year intervals, and the population estimates are updated annually from 2020 to 2035.
+
+`pop` is kept at the full decimal precision published by KNBS (these are cohort-component projections, not rounded head counts); round it yourself if whole-person figures are needed.
+
+**Note:**
+
+- The "Total" gender category represents the combined population of both males and females.
+- The "All Ages" age category represents the combined ages of all age groups.
+
+## Source
+
+Kenya National Bureau of Statistics (2023). *2019 Kenya Population and Housing Census Analytical Report on Population Projections*. Retrieved from [knbs.or.ke](<https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Analytical-Report-on-Population-Projections.pdf>).
+
+## Examples
+
+``` r
+data(pop1)
+head(pop1)
+```
+
+```output
+# A tibble: 6 × 5
+  county age    year gender      pop
+  <fct>  <fct> <int> <fct>     <dbl>
+1 Kenya  0-4    2020 Male   3123737 
+2 Kenya  0-4    2020 Female 3156282 
+3 Kenya  0-4    2020 Total  6280019 
+4 Kenya  0-4    2021 Male   3143314.
+5 Kenya  0-4    2021 Female 3147353.
+6 Kenya  0-4    2021 Total  6290667.
+```
+
+``` r
+summary(pop1)
+```
+
+```output
+             county           age             year         gender     
+ Baringo        :  864   0-4    : 2304   Min.   :2020   Female:13824  
+ Bomet          :  864   5-9    : 2304   1st Qu.:2024   Male  :13824  
+ Bungoma        :  864   10-14  : 2304   Median :2028   Total :13824  
+ Busia          :  864   15-19  : 2304   Mean   :2028                 
+ Elgeyo-Marakwet:  864   20-24  : 2304   3rd Qu.:2031                 
+ Embu           :  864   25-29  : 2304   Max.   :2035                 
+ (Other)        :36288   (Other):27648                                
+      pop          
+ Min.   :     386  
+ 1st Qu.:   10995  
+ Median :   32641  
+ Mean   :  171423  
+ 3rd Qu.:   73371  
+ Max.   :62164808  
+
+```
+
+``` r
+# Example: Plotting the population distribution for Nairobi County in 2020
+if (requireNamespace("ggplot2", quietly = TRUE) &&
+    requireNamespace("dplyr", quietly = TRUE)) {
+  library(ggplot2)
+  library(dplyr)
+  kenya_2020 <- pop1 %>%
+    filter(county == "Nairobi City", year == 2020, gender == "Total", age != 'All Ages')
+  ggplot(kenya_2020, aes(x = age, y = pop)) +
+    geom_bar(stat = "identity") +
+    labs(
+      title = "Population Distribution in Nairobi County (2020)",
+      x = "Age Group",
+      y = "Population"
+    ) +
+    theme_minimal()
+}
+```
+
+```output
+
+Attaching package: 'dplyr'
+The following objects are masked from 'package:stats':
+
+    filter, lag
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+```
+
+![plot of chunk unnamed-chunk-1](https://kpp2019.damurka.com/man/examples/pop1-unnamed-chunk-1-1.png)
+
+
+# Base and Projected Age Distributions in Kenya (2020-2045, Five-Year Increments)
+
+
+This dataset provides base and projected population distributions by county, age group, gender, and year for Kenya from 2020 to 2045 in **five-year increments**. It includes population estimates derived from the 2019 Kenya Population and Housing Census and subsequent projections by the Kenya National Bureau of Statistics (KNBS).
+
+## Usage
+
+```r
+pop5
+```
+
+## Format
+
+A data frame with 15,552 rows and 5 variables:
+
+- **county**: Name of the county in Kenya
+- **age**: Age group in 5-year intervals (e.g., "0-4", "5-9", ..., "80+")
+- **year**: Year of the population estimate
+- **gender**: Gender category ("Male", "Female", or "Total")
+- **pop**: Estimated population for the specified county, age group, gender, and year
+
+## Details
+
+The `pop5` dataset can be used to analyse demographic trends, plan resource allocation, and study population dynamics in Kenya over the specified years. The projections take into account factors such as fertility rates, mortality rates, and migration patterns. The age groups are provided in 5-year intervals, and the population estimates are available in five-year increments from 2020 to 2045.
+
+`pop` is kept at the full decimal precision published by KNBS (these are cohort-component projections, not rounded head counts); round it yourself if whole-person figures are needed.
+
+**Note:**
+
+- The "Total" gender category represents the combined population of both males and females.
+- The "All Ages" age category represents the combined ages of all age groups.
+
+## Source
+
+Kenya National Bureau of Statistics (2023). *2019 Kenya Population and Housing Census Analytical Report on Population Projections*. Retrieved from [knbs.or.ke](<https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Analytical-Report-on-Population-Projections.pdf>).
+
+## Examples
+
+``` r
+data(pop5)
+head(pop5)
+```
+
+```output
+# A tibble: 6 × 5
+  county age    year gender      pop
+  <fct>  <fct> <int> <fct>     <dbl>
+1 Kenya  0-4    2020 Male   3123737 
+2 Kenya  0-4    2020 Female 3156282 
+3 Kenya  0-4    2020 Total  6280019 
+4 Kenya  0-4    2025 Male   3221623.
+5 Kenya  0-4    2025 Female 3111637.
+6 Kenya  0-4    2025 Total  6333261.
+```
+
+``` r
+summary(pop5)
+```
+
+```output
+             county           age             year         gender    
+ Baringo        :  324   0-4    :  864   Min.   :2020   Female:5184  
+ Bomet          :  324   5-9    :  864   1st Qu.:2025   Male  :5184  
+ Bungoma        :  324   10-14  :  864   Median :2032   Total :5184  
+ Busia          :  324   15-19  :  864   Mean   :2032                
+ Elgeyo-Marakwet:  324   20-24  :  864   3rd Qu.:2040                
+ Embu           :  324   25-29  :  864   Max.   :2045                
+ (Other)        :13608   (Other):10368                               
+      pop          
+ Min.   :     386  
+ 1st Qu.:   12779  
+ Median :   36744  
+ Mean   :  184471  
+ 3rd Qu.:   78528  
+ Max.   :70179943  
+
+```
+
+``` r
+# Example: Plotting the population distribution for Mombasa County in 2025
+if (requireNamespace("ggplot2", quietly = TRUE) &&
+    requireNamespace("dplyr", quietly = TRUE)) {
+  library(ggplot2)
+  library(dplyr)
+  mombasa_2025 <- pop5 %>%
+    filter(county == "Mombasa", year == 2025, gender == "Total", age != 'All Ages')
+  ggplot(mombasa_2025, aes(x = age, y = pop)) +
+    geom_bar(stat = "identity") +
+    labs(
+      title = "Population Distribution in Mombasa County (2025)",
+      x = "Age Group",
+      y = "Population"
+    ) +
+    theme_minimal()
+}
+```
+
+```output
+
+Attaching package: 'dplyr'
+The following objects are masked from 'package:stats':
+
+    filter, lag
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+```
+
+![plot of chunk unnamed-chunk-1](https://kpp2019.damurka.com/man/examples/pop5-unnamed-chunk-1-1.png)
+
+
+# About
+
+
+Provides population projection data for Kenya and its 47 counties from 2020 to 2045, derived from the 2019 Kenya Population and Housing Census and subsequent projections published by the Kenya National Bureau of Statistics (KNBS). Includes annual and five-year age and sex distributions, along with components of population change such as births, deaths, and migration.
+
+|  |  |
+| --- | --- |
+| **Version** | 0.0.1.9000 |
+| **License** | [CC BY 4.0](<https://creativecommons.org/licenses/by/4.0/>) |
+| **Needs** | R 2.10 or later |
+| **Maintainer** | David Kariuki |
+
+## Links
+
+- [Source code](<https://github.com/damurka/kpp2019>)
+- [Report a problem](<https://github.com/damurka/kpp2019/issues>)
+- [View on CRAN](<https://CRAN.R-project.org/package=kpp2019>)
+
+## Pages
+
+- [Authors](https://kpp2019.damurka.com/about/authors.md)
+- [Citation](https://kpp2019.damurka.com/about/citation.md)
+- [License](https://kpp2019.damurka.com/about/license.md)
+- [Contributing](https://kpp2019.damurka.com/about/contributing.md)
+- [Code of conduct](https://kpp2019.damurka.com/about/code-of-conduct.md)
+
+
+# Authors
+
+
+| Name | Role | More |
+| --- | --- | --- |
+| David Kariuki | Author, maintainer, copyright holder | [ORCID](<https://orcid.org/0009-0003-6159-1107>) |
+
+
+# Citation
+
+How to cite kpp2019 in your work.
+
+Kariuki D (2026). *kpp2019: Kenya Population Projections 2019*. R package version 0.0.1.9000. [https://kpp2019.damurka.com](<https://kpp2019.damurka.com>).
+
+```bibtex
+@Manual{,
+  title = {kpp2019: Kenya Population Projections 2019},
+  author = {David Kariuki},
+  year = {2026},
+  note = {R package version 0.0.1.9000},
+  url = {https://kpp2019.damurka.com},
+}
+```
+
+In R, get it with:
+
+```r
+citation("kpp2019")
+```
+
+
+# License
+
+
+kpp2019 is under the [CC BY 4.0](<https://creativecommons.org/licenses/by/4.0/>) license.
+
+Attribution 4.0 International
+
+=======================================================================
+
+Creative Commons Corporation ("Creative Commons") is not a law firm and
+does not provide legal services or legal advice. Distribution of
+Creative Commons public licenses does not create a lawyer-client or
+other relationship. Creative Commons makes its licenses and related
+information available on an "as-is" basis. Creative Commons gives no
+warranties regarding its licenses, any material licensed under their
+terms and conditions, or any related information. Creative Commons
+disclaims all liability for damages resulting from their use to the
+fullest extent possible.
+
+Using Creative Commons Public Licenses
+
+Creative Commons public licenses provide a standard set of terms and
+conditions that creators and other rights holders may use to share
+original works of authorship and other material subject to copyright
+and certain other rights specified in the public license below. The
+following considerations are for informational purposes only, are not
+exhaustive, and do not form part of our licenses.
+
+     Considerations for licensors: Our public licenses are
+     intended for use by those authorized to give the public
+     permission to use material in ways otherwise restricted by
+     copyright and certain other rights. Our licenses are
+     irrevocable. Licensors should read and understand the terms
+     and conditions of the license they choose before applying it.
+     Licensors should also secure all rights necessary before
+     applying our licenses so that the public can reuse the
+     material as expected. Licensors should clearly mark any
+     material not subject to the license. This includes other CC-
+     licensed material, or material used under an exception or
+     limitation to copyright. More considerations for licensors:
+	wiki.creativecommons.org/Considerations_for_licensors
+
+     Considerations for the public: By using one of our public
+     licenses, a licensor grants the public permission to use the
+     licensed material under specified terms and conditions. If
+     the licensor's permission is not necessary for any reason--for
+     example, because of any applicable exception or limitation to
+     copyright--then that use is not regulated by the license. Our
+     licenses grant only permissions under copyright and certain
+     other rights that a licensor has authority to grant. Use of
+     the licensed material may still be restricted for other
+     reasons, including because others have copyright or other
+     rights in the material. A licensor may make special requests,
+     such as asking that all changes be marked or described.
+     Although not required by our licenses, you are encouraged to
+     respect those requests where reasonable. More considerations
+     for the public: 
+	wiki.creativecommons.org/Considerations_for_licensees
+
+=======================================================================
+
+Creative Commons Attribution 4.0 International Public License
+
+By exercising the Licensed Rights (defined below), You accept and agree
+to be bound by the terms and conditions of this Creative Commons
+Attribution 4.0 International Public License ("Public License"). To the
+extent this Public License may be interpreted as a contract, You are
+granted the Licensed Rights in consideration of Your acceptance of
+these terms and conditions, and the Licensor grants You such rights in
+consideration of benefits the Licensor receives from making the
+Licensed Material available under these terms and conditions.
+
+Section 1 -- Definitions.
+
+  a. Adapted Material means material subject to Copyright and Similar
+     Rights that is derived from or based upon the Licensed Material
+     and in which the Licensed Material is translated, altered,
+     arranged, transformed, or otherwise modified in a manner requiring
+     permission under the Copyright and Similar Rights held by the
+     Licensor. For purposes of this Public License, where the Licensed
+     Material is a musical work, performance, or sound recording,
+     Adapted Material is always produced where the Licensed Material is
+     synched in timed relation with a moving image.
+
+  b. Adapter's License means the license You apply to Your Copyright
+     and Similar Rights in Your contributions to Adapted Material in
+     accordance with the terms and conditions of this Public License.
+
+  c. Copyright and Similar Rights means copyright and/or similar rights
+     closely related to copyright including, without limitation,
+     performance, broadcast, sound recording, and Sui Generis Database
+     Rights, without regard to how the rights are labeled or
+     categorized. For purposes of this Public License, the rights
+     specified in Section 2(b)(1)-(2) are not Copyright and Similar
+     Rights.
+
+  d. Effective Technological Measures means those measures that, in the
+     absence of proper authority, may not be circumvented under laws
+     fulfilling obligations under Article 11 of the WIPO Copyright
+     Treaty adopted on December 20, 1996, and/or similar international
+     agreements.
+
+  e. Exceptions and Limitations means fair use, fair dealing, and/or
+     any other exception or limitation to Copyright and Similar Rights
+     that applies to Your use of the Licensed Material.
+
+  f. Licensed Material means the artistic or literary work, database,
+     or other material to which the Licensor applied this Public
+     License.
+
+  g. Licensed Rights means the rights granted to You subject to the
+     terms and conditions of this Public License, which are limited to
+     all Copyright and Similar Rights that apply to Your use of the
+     Licensed Material and that the Licensor has authority to license.
+
+  h. Licensor means the individual(s) or entity(ies) granting rights
+     under this Public License.
+
+  i. Share means to provide material to the public by any means or
+     process that requires permission under the Licensed Rights, such
+     as reproduction, public display, public performance, distribution,
+     dissemination, communication, or importation, and to make material
+     available to the public including in ways that members of the
+     public may access the material from a place and at a time
+     individually chosen by them.
+
+  j. Sui Generis Database Rights means rights other than copyright
+     resulting from Directive 96/9/EC of the European Parliament and of
+     the Council of 11 March 1996 on the legal protection of databases,
+     as amended and/or succeeded, as well as other essentially
+     equivalent rights anywhere in the world.
+
+  k. You means the individual or entity exercising the Licensed Rights
+     under this Public License. Your has a corresponding meaning.
+
+Section 2 -- Scope.
+
+  a. License grant.
+
+       1. Subject to the terms and conditions of this Public License,
+          the Licensor hereby grants You a worldwide, royalty-free,
+          non-sublicensable, non-exclusive, irrevocable license to
+          exercise the Licensed Rights in the Licensed Material to:
+
+            a. reproduce and Share the Licensed Material, in whole or
+               in part; and
+
+            b. produce, reproduce, and Share Adapted Material.
+
+       2. Exceptions and Limitations. For the avoidance of doubt, where
+          Exceptions and Limitations apply to Your use, this Public
+          License does not apply, and You do not need to comply with
+          its terms and conditions.
+
+       3. Term. The term of this Public License is specified in Section
+          6(a).
+
+       4. Media and formats; technical modifications allowed. The
+          Licensor authorizes You to exercise the Licensed Rights in
+          all media and formats whether now known or hereafter created,
+          and to make technical modifications necessary to do so. The
+          Licensor waives and/or agrees not to assert any right or
+          authority to forbid You from making technical modifications
+          necessary to exercise the Licensed Rights, including
+          technical modifications necessary to circumvent Effective
+          Technological Measures. For purposes of this Public License,
+          simply making modifications authorized by this Section 2(a)
+          (4) never produces Adapted Material.
+
+       5. Downstream recipients.
+
+            a. Offer from the Licensor -- Licensed Material. Every
+               recipient of the Licensed Material automatically
+               receives an offer from the Licensor to exercise the
+               Licensed Rights under the terms and conditions of this
+               Public License.
+
+            b. No downstream restrictions. You may not offer or impose
+               any additional or different terms or conditions on, or
+               apply any Effective Technological Measures to, the
+               Licensed Material if doing so restricts exercise of the
+               Licensed Rights by any recipient of the Licensed
+               Material.
+
+       6. No endorsement. Nothing in this Public License constitutes or
+          may be construed as permission to assert or imply that You
+          are, or that Your use of the Licensed Material is, connected
+          with, or sponsored, endorsed, or granted official status by,
+          the Licensor or others designated to receive attribution as
+          provided in Section 3(a)(1)(A)(i).
+
+  b. Other rights.
+
+       1. Moral rights, such as the right of integrity, are not
+          licensed under this Public License, nor are publicity,
+          privacy, and/or other similar personality rights; however, to
+          the extent possible, the Licensor waives and/or agrees not to
+          assert any such rights held by the Licensor to the limited
+          extent necessary to allow You to exercise the Licensed
+          Rights, but not otherwise.
+
+       2. Patent and trademark rights are not licensed under this
+          Public License.
+
+       3. To the extent possible, the Licensor waives any right to
+          collect royalties from You for the exercise of the Licensed
+          Rights, whether directly or through a collecting society
+          under any voluntary or waivable statutory or compulsory
+          licensing scheme. In all other cases the Licensor expressly
+          reserves any right to collect such royalties.
+
+Section 3 -- License Conditions.
+
+Your exercise of the Licensed Rights is expressly made subject to the
+following conditions.
+
+  a. Attribution.
+
+       1. If You Share the Licensed Material (including in modified
+          form), You must:
+
+            a. retain the following if it is supplied by the Licensor
+               with the Licensed Material:
+
+                 i. identification of the creator(s) of the Licensed
+                    Material and any others designated to receive
+                    attribution, in any reasonable manner requested by
+                    the Licensor (including by pseudonym if
+                    designated);
+
+                ii. a copyright notice;
+
+               iii. a notice that refers to this Public License;
+
+                iv. a notice that refers to the disclaimer of
+                    warranties;
+
+                 v. a URI or hyperlink to the Licensed Material to the
+                    extent reasonably practicable;
+
+            b. indicate if You modified the Licensed Material and
+               retain an indication of any previous modifications; and
+
+            c. indicate the Licensed Material is licensed under this
+               Public License, and include the text of, or the URI or
+               hyperlink to, this Public License.
+
+       2. You may satisfy the conditions in Section 3(a)(1) in any
+          reasonable manner based on the medium, means, and context in
+          which You Share the Licensed Material. For example, it may be
+          reasonable to satisfy the conditions by providing a URI or
+          hyperlink to a resource that includes the required
+          information.
+
+       3. If requested by the Licensor, You must remove any of the
+          information required by Section 3(a)(1)(A) to the extent
+          reasonably practicable.
+
+       4. If You Share Adapted Material You produce, the Adapter's
+          License You apply must not prevent recipients of the Adapted
+          Material from complying with this Public License.
+
+Section 4 -- Sui Generis Database Rights.
+
+Where the Licensed Rights include Sui Generis Database Rights that
+apply to Your use of the Licensed Material:
+
+  a. for the avoidance of doubt, Section 2(a)(1) grants You the right
+     to extract, reuse, reproduce, and Share all or a substantial
+     portion of the contents of the database;
+
+  b. if You include all or a substantial portion of the database
+     contents in a database in which You have Sui Generis Database
+     Rights, then the database in which You have Sui Generis Database
+     Rights (but not its individual contents) is Adapted Material; and
+
+  c. You must comply with the conditions in Section 3(a) if You Share
+     all or a substantial portion of the contents of the database.
+
+For the avoidance of doubt, this Section 4 supplements and does not
+replace Your obligations under this Public License where the Licensed
+Rights include other Copyright and Similar Rights.
+
+Section 5 -- Disclaimer of Warranties and Limitation of Liability.
+
+  a. UNLESS OTHERWISE SEPARATELY UNDERTAKEN BY THE LICENSOR, TO THE
+     EXTENT POSSIBLE, THE LICENSOR OFFERS THE LICENSED MATERIAL AS-IS
+     AND AS-AVAILABLE, AND MAKES NO REPRESENTATIONS OR WARRANTIES OF
+     ANY KIND CONCERNING THE LICENSED MATERIAL, WHETHER EXPRESS,
+     IMPLIED, STATUTORY, OR OTHER. THIS INCLUDES, WITHOUT LIMITATION,
+     WARRANTIES OF TITLE, MERCHANTABILITY, FITNESS FOR A PARTICULAR
+     PURPOSE, NON-INFRINGEMENT, ABSENCE OF LATENT OR OTHER DEFECTS,
+     ACCURACY, OR THE PRESENCE OR ABSENCE OF ERRORS, WHETHER OR NOT
+     KNOWN OR DISCOVERABLE. WHERE DISCLAIMERS OF WARRANTIES ARE NOT
+     ALLOWED IN FULL OR IN PART, THIS DISCLAIMER MAY NOT APPLY TO YOU.
+
+  b. TO THE EXTENT POSSIBLE, IN NO EVENT WILL THE LICENSOR BE LIABLE
+     TO YOU ON ANY LEGAL THEORY (INCLUDING, WITHOUT LIMITATION,
+     NEGLIGENCE) OR OTHERWISE FOR ANY DIRECT, SPECIAL, INDIRECT,
+     INCIDENTAL, CONSEQUENTIAL, PUNITIVE, EXEMPLARY, OR OTHER LOSSES,
+     COSTS, EXPENSES, OR DAMAGES ARISING OUT OF THIS PUBLIC LICENSE OR
+     USE OF THE LICENSED MATERIAL, EVEN IF THE LICENSOR HAS BEEN
+     ADVISED OF THE POSSIBILITY OF SUCH LOSSES, COSTS, EXPENSES, OR
+     DAMAGES. WHERE A LIMITATION OF LIABILITY IS NOT ALLOWED IN FULL OR
+     IN PART, THIS LIMITATION MAY NOT APPLY TO YOU.
+
+  c. The disclaimer of warranties and limitation of liability provided
+     above shall be interpreted in a manner that, to the extent
+     possible, most closely approximates an absolute disclaimer and
+     waiver of all liability.
+
+Section 6 -- Term and Termination.
+
+  a. This Public License applies for the term of the Copyright and
+     Similar Rights licensed here. However, if You fail to comply with
+     this Public License, then Your rights under this Public License
+     terminate automatically.
+
+  b. Where Your right to use the Licensed Material has terminated under
+     Section 6(a), it reinstates:
+
+       1. automatically as of the date the violation is cured, provided
+          it is cured within 30 days of Your discovery of the
+          violation; or
+
+       2. upon express reinstatement by the Licensor.
+
+     For the avoidance of doubt, this Section 6(b) does not affect any
+     right the Licensor may have to seek remedies for Your violations
+     of this Public License.
+
+  c. For the avoidance of doubt, the Licensor may also offer the
+     Licensed Material under separate terms or conditions or stop
+     distributing the Licensed Material at any time; however, doing so
+     will not terminate this Public License.
+
+  d. Sections 1, 5, 6, 7, and 8 survive termination of this Public
+     License.
+
+Section 7 -- Other Terms and Conditions.
+
+  a. The Licensor shall not be bound by any additional or different
+     terms or conditions communicated by You unless expressly agreed.
+
+  b. Any arrangements, understandings, or agreements regarding the
+     Licensed Material not stated herein are separate from and
+     independent of the terms and conditions of this Public License.
+
+Section 8 -- Interpretation.
+
+  a. For the avoidance of doubt, this Public License does not, and
+     shall not be interpreted to, reduce, limit, restrict, or impose
+     conditions on any use of the Licensed Material that could lawfully
+     be made without permission under this Public License.
+
+  b. To the extent possible, if any provision of this Public License is
+     deemed unenforceable, it shall be automatically reformed to the
+     minimum extent necessary to make it enforceable. If the provision
+     cannot be reformed, it shall be severed from this Public License
+     without affecting the enforceability of the remaining terms and
+     conditions.
+
+  c. No term or condition of this Public License will be waived and no
+     failure to comply consented to unless expressly agreed to by the
+     Licensor.
+
+  d. Nothing in this Public License constitutes or may be interpreted
+     as a limitation upon, or waiver of, any privileges and immunities
+     that apply to the Licensor or You, including from the legal
+     processes of any jurisdiction or authority.
+
+=======================================================================
+
+Creative Commons is not a party to its public
+licenses. Notwithstanding, Creative Commons may elect to apply one of
+its public licenses to material it publishes and in those instances
+will be considered the “Licensor.” The text of the Creative Commons
+public licenses is dedicated to the public domain under the CC0 Public
+Domain Dedication. Except for the limited purpose of indicating that
+material is shared under a Creative Commons public license or as
+otherwise permitted by the Creative Commons policies published at
+creativecommons.org/policies, Creative Commons does not authorize the
+use of the trademark "Creative Commons" or any other trademark or logo
+of Creative Commons without its prior written consent including,
+without limitation, in connection with any unauthorized modifications
+to any of its public licenses or any other arrangements,
+understandings, or agreements concerning use of licensed material. For
+the avoidance of doubt, this paragraph does not form part of the
+public licenses.
+
+Creative Commons may be contacted at creativecommons.org.
+
+
+# Contributing to kpp2019
+
+
+## Fixing typos
+
+You can fix typos, spelling mistakes, or grammatical errors in the documentation directly using the GitHub web interface, as long as the changes are made in the _source_ file. 
+This generally means you'll need to edit [roxygen2 comments](https://roxygen2.r-lib.org/articles/roxygen2.html) in an `.R`, not a `.Rd` file. 
+You can find the `.R` file that generates the `.Rd` by reading the comment in the first line.
+
+## Bigger changes
+
+If you want to make a bigger change, it's a good idea to first file an issue and make sure someone from the team agrees that it’s needed. 
+If you’ve found a bug, please file an issue that illustrates the bug with a minimal 
+[reprex](https://www.tidyverse.org/help/#reprex) (this will also help you write a unit test, if needed).
+
+### Pull request process
+
+*   Fork the package and clone onto your computer. If you haven't done this before, we recommend using `usethis::create_from_github("damurka/kpp2019", fork = TRUE)`.
+
+*   Install all development dependences with `devtools::install_dev_deps()`, and then make sure the package passes R CMD check by running `devtools::check()`. 
+    If R CMD check doesn't pass cleanly, it's a good idea to ask for help before continuing. 
+*   Create a Git branch for your pull request (PR). We recommend using `usethis::pr_init("brief-description-of-change")`.
+
+*   Make your changes, commit to git, and then create a PR by running `usethis::pr_push()`, and following the prompts in your browser.
+    The title of your PR should briefly describe the change.
+    The body of your PR should contain `Fixes #issue-number`.
+
+*  For user-facing changes, add a bullet to the top of `NEWS.md` (i.e. just below the first header).
+
+## Code of Conduct
+
+Please note that the kpp2019 project is released with a
+[Contributor Code of Conduct](https://kpp2019.damurka.com/about/code-of-conduct.md). By contributing to this
+project you agree to abide by its terms.
+
+
+# Contributor Covenant Code of Conduct
+
+
+## Our Pledge
+
+We as members, contributors, and leaders pledge to make participation in our
+community a harassment-free experience for everyone, regardless of age, body
+size, visible or invisible disability, ethnicity, sex characteristics, gender
+identity and expression, level of experience, education, socio-economic status,
+nationality, personal appearance, race, caste, color, religion, or sexual
+identity and orientation.
+
+We pledge to act and interact in ways that contribute to an open, welcoming,
+diverse, inclusive, and healthy community.
+
+## Our Standards
+
+Examples of behavior that contributes to a positive environment for our
+community include:
+
+* Demonstrating empathy and kindness toward other people
+* Being respectful of differing opinions, viewpoints, and experiences
+* Giving and gracefully accepting constructive feedback
+* Accepting responsibility and apologizing to those affected by our mistakes,
+  and learning from the experience
+* Focusing on what is best not just for us as individuals, but for the overall
+  community
+
+Examples of unacceptable behavior include:
+
+* The use of sexualized language or imagery, and sexual attention or advances of
+  any kind
+* Trolling, insulting or derogatory comments, and personal or political attacks
+* Public or private harassment
+* Publishing others' private information, such as a physical or email address,
+  without their explicit permission
+* Other conduct which could reasonably be considered inappropriate in a
+  professional setting
+
+## Enforcement Responsibilities
+
+Community leaders are responsible for clarifying and enforcing our standards of
+acceptable behavior and will take appropriate and fair corrective action in
+response to any behavior that they deem inappropriate, threatening, offensive,
+or harmful.
+
+Community leaders have the right and responsibility to remove, edit, or reject
+comments, commits, code, wiki edits, issues, and other contributions that are
+not aligned to this Code of Conduct, and will communicate reasons for moderation
+decisions when appropriate.
+
+## Scope
+
+This Code of Conduct applies within all community spaces, and also applies when
+an individual is officially representing the community in public spaces.
+Examples of representing our community include using an official e-mail address,
+posting via an official social media account, or acting as an appointed
+representative at an online or offline event.
+
+## Enforcement
+
+Instances of abusive, harassing, or otherwise unacceptable behavior may be
+reported to the community leaders responsible for enforcement at hello@damurka.com. 
+All complaints will be reviewed and investigated promptly and fairly.
+
+All community leaders are obligated to respect the privacy and security of the
+reporter of any incident.
+
+## Enforcement Guidelines
+
+Community leaders will follow these Community Impact Guidelines in determining
+the consequences for any action they deem in violation of this Code of Conduct:
+
+### 1. Correction
+
+**Community Impact**: Use of inappropriate language or other behavior deemed
+unprofessional or unwelcome in the community.
+
+**Consequence**: A private, written warning from community leaders, providing
+clarity around the nature of the violation and an explanation of why the
+behavior was inappropriate. A public apology may be requested.
+
+### 2. Warning
+
+**Community Impact**: A violation through a single incident or series of
+actions.
+
+**Consequence**: A warning with consequences for continued behavior. No
+interaction with the people involved, including unsolicited interaction with
+those enforcing the Code of Conduct, for a specified period of time. This
+includes avoiding interactions in community spaces as well as external channels
+like social media. Violating these terms may lead to a temporary or permanent
+ban.
+
+### 3. Temporary Ban
+
+**Community Impact**: A serious violation of community standards, including
+sustained inappropriate behavior.
+
+**Consequence**: A temporary ban from any sort of interaction or public
+communication with the community for a specified period of time. No public or
+private interaction with the people involved, including unsolicited interaction
+with those enforcing the Code of Conduct, is allowed during this period.
+Violating these terms may lead to a permanent ban.
+
+### 4. Permanent Ban
+
+**Community Impact**: Demonstrating a pattern of violation of community
+standards, including sustained inappropriate behavior, harassment of an
+individual, or aggression toward or disparagement of classes of individuals.
+
+**Consequence**: A permanent ban from any sort of public interaction within the
+community.
+
+## Attribution
+
+This Code of Conduct is adapted from the [Contributor Covenant][homepage],
+version 2.1, available at
+<https://www.contributor-covenant.org/version/2/1/code_of_conduct.html>.
+
+Community Impact Guidelines were inspired by
+[Mozilla's code of conduct enforcement ladder][https://github.com/mozilla/inclusion].
+
+For answers to common questions about this code of conduct, see the FAQ at
+<https://www.contributor-covenant.org/faq>. Translations are available at <https://www.contributor-covenant.org/translations>.
+
+[homepage]: https://www.contributor-covenant.org
+
+
+# Changelog
+
+## kpp2019 (development version)
+
+## kpp2019 0.0.1
+
+* Initial CRAN submission.
+* Provides `pop1`, `pop5`, and `components`: Kenya population projections
+  (2020-2045) by county, age, and sex, based on the 2019 Kenya Population
+  and Housing Census and subsequent projections published by the Kenya
+  National Bureau of Statistics (KNBS).
