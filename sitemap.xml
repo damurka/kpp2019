@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://kpp2019.damurka.com/</loc></url>
+  <url><loc>https://kpp2019.damurka.com/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://kpp2019.damurka.com/articles/</loc></url>
   <url><loc>https://kpp2019.damurka.com/articles/start-here/</loc></url>
-  <url><loc>https://kpp2019.damurka.com/articles/start-here/get-started/</loc></url>
-  <url><loc>https://kpp2019.damurka.com/articles/start-here/recipes/</loc></url>
-  <url><loc>https://kpp2019.damurka.com/articles/start-here/coverage/</loc></url>
+  <url><loc>https://kpp2019.damurka.com/articles/start-here/get-started/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://kpp2019.damurka.com/articles/start-here/recipes/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://kpp2019.damurka.com/articles/start-here/coverage/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://kpp2019.damurka.com/articles/understand-the-data/</loc></url>
-  <url><loc>https://kpp2019.damurka.com/articles/understand-the-data/about-the-numbers/</loc></url>
-  <url><loc>https://kpp2019.damurka.com/articles/understand-the-data/population-projection/</loc></url>
+  <url><loc>https://kpp2019.damurka.com/articles/understand-the-data/about-the-numbers/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://kpp2019.damurka.com/articles/understand-the-data/population-projection/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://kpp2019.damurka.com/reference/</loc></url>
-  <url><loc>https://kpp2019.damurka.com/reference/components/</loc></url>
-  <url><loc>https://kpp2019.damurka.com/reference/pop1/</loc></url>
-  <url><loc>https://kpp2019.damurka.com/reference/pop5/</loc></url>
+  <url><loc>https://kpp2019.damurka.com/reference/components/</loc><lastmod>2026-08-17</lastmod></url>
+  <url><loc>https://kpp2019.damurka.com/reference/pop1/</loc><lastmod>2026-08-17</lastmod></url>
+  <url><loc>https://kpp2019.damurka.com/reference/pop5/</loc><lastmod>2026-08-17</lastmod></url>
   <url><loc>https://kpp2019.damurka.com/about/</loc></url>
   <url><loc>https://kpp2019.damurka.com/about/authors/</loc></url>
   <url><loc>https://kpp2019.damurka.com/about/citation/</loc></url>
-  <url><loc>https://kpp2019.damurka.com/about/license/</loc></url>
-  <url><loc>https://kpp2019.damurka.com/about/contributing/</loc></url>
-  <url><loc>https://kpp2019.damurka.com/about/code-of-conduct/</loc></url>
+  <url><loc>https://kpp2019.damurka.com/about/license/</loc><lastmod>2024-10-20</lastmod></url>
+  <url><loc>https://kpp2019.damurka.com/about/contributing/</loc><lastmod>2024-10-21</lastmod></url>
+  <url><loc>https://kpp2019.damurka.com/about/code-of-conduct/</loc><lastmod>2024-10-21</lastmod></url>
   <url><loc>https://kpp2019.damurka.com/changelog/</loc></url>
 </urlset>
