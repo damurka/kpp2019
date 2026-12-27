@@ -1,0 +1,20 @@
+# The settings of https://kpp2019.damurka.com
+siteUrl: https://kpp2019.damurka.com
+customCss: docly/theme.css
+guides: docly/guides
+publicDir: docly/public
+
+articles:
+  - title: Start here
+    contents:
+      - get-started
+      - recipes
+      - coverage
+  - title: Understand the data
+    contents:
+      - about-the-numbers
+      - population-projection
+
+# addresses from the old site
+redirects:
+  /articles/population-projection.html: /articles/understand-the-data/population-projection

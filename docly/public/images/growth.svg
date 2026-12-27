@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">
+<rect x="20" y="168" width="80" height="224" rx="4" fill="#1f8a50"/><text x="60" y="154" fill="#fff" font-size="26" font-weight="700">48.8</text><text x="60" y="424" fill="#c4c9c6" font-size="19">2020</text>
+<rect x="124" y="147" width="80" height="245" rx="4" fill="#1f8a50"/><text x="164" y="133" fill="#fff" font-size="21" font-weight="700">53.3</text><text x="164" y="424" fill="#c4c9c6" font-size="19">2025</text>
+<rect x="228" y="126" width="80" height="266" rx="4" fill="#1f8a50"/><text x="268" y="112" fill="#fff" font-size="21" font-weight="700">57.8</text><text x="268" y="424" fill="#c4c9c6" font-size="19">2030</text>
+<rect x="332" y="106" width="80" height="286" rx="4" fill="#1f8a50"/><text x="372" y="92" fill="#fff" font-size="21" font-weight="700">62.2</text><text x="372" y="424" fill="#c4c9c6" font-size="19">2035</text>
+<rect x="436" y="87" width="80" height="305" rx="4" fill="#1f8a50"/><text x="476" y="73" fill="#fff" font-size="21" font-weight="700">66.3</text><text x="476" y="424" fill="#c4c9c6" font-size="19">2040</text>
+<rect x="540" y="69" width="80" height="323" rx="4" fill="#c81d28"/><text x="580" y="55" fill="#fff" font-size="26" font-weight="700">70.2</text><text x="580" y="424" fill="#c4c9c6" font-size="19">2045</text>
+<text x="20" y="30" fill="#c4c9c6" font-size="20" text-anchor="start">Millions of people</text>
+</svg>

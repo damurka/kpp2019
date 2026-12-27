@@ -12,3 +12,6 @@
 ^data-raw$
 ^cran-comments\.md$
 ^CRAN-SUBMISSION$
+^_docly\.yml$
+^docly$
+^dist$

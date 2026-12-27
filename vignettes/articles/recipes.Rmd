@@ -1,0 +1,137 @@
+---
+title: Recipes
+description: Short pieces of R for common questions about Kenya's population, with their results. Copy one and change the county or the year.
+---
+
+```{r, include=FALSE}
+knitr::opts_chunk$set(fig.width = 7, fig.height = 4.6, message = FALSE, warning = FALSE)
+```
+
+Every recipe uses these packages:
+
+```{r}
+library(kpp2019)
+library(dplyr)
+library(ggplot2)
+```
+
+## Draw an age pyramid
+
+Women on one side, men on the other. Making the men's numbers negative puts them on the left:
+
+```{r, fig.alt="An age pyramid for Kenya in 2045, widest between ages 15 and 40"}
+pop5 |>
+  filter(county == "Kenya", year == 2045, gender != "Total", age != "All Ages") |>
+  mutate(people = ifelse(gender == "Male", -pop, pop) / 1e6) |>
+  ggplot(aes(people, age, fill = gender)) +
+  geom_col(width = 0.9) +
+  scale_x_continuous(labels = abs) +
+  scale_fill_manual(values = c(Female = "#0a6b3b", Male = "#b8792a")) +
+  labs(x = "People (millions)", y = NULL, fill = NULL, title = "Kenya in 2045") +
+  theme_minimal()
+```
+
+## Find the fastest-growing counties
+
+```{r}
+growth <- pop5 |>
+  filter(county != "Kenya", age == "All Ages", gender == "Total", year %in% c(2020, 2045)) |>
+  summarise(percent = 100 * (pop[year == 2045] / pop[year == 2020] - 1), .by = county) |>
+  arrange(desc(percent))
+
+head(growth, 5)
+```
+
+And the slowest:
+
+```{r}
+tail(growth, 5)
+```
+
+## Count people of school age
+
+The groups are five years wide, so take the ones that fit best. For ages 5 to 14:
+
+```{r}
+pop1 |>
+  filter(county == "Turkana", age %in% c("5-9", "10-14"), gender == "Total") |>
+  summarise(children = round(sum(pop)), .by = year) |>
+  head()
+```
+
+## Count women aged 15 to 49
+
+This is the usual group for family planning and maternal health:
+
+```{r}
+ages <- c("15-19", "20-24", "25-29", "30-34", "35-39", "40-44", "45-49")
+
+pop1 |>
+  filter(county == "Kisumu", year == 2027, gender == "Female", age %in% ages) |>
+  summarise(women = round(sum(pop)))
+```
+
+## Compare counties
+
+```{r, fig.alt="Lines for Kiambu, Kisumu, Mombasa and Nakuru from 2020 to 2035. Kiambu and Nakuru are highest"}
+pop1 |>
+  filter(county %in% c("Kiambu", "Kisumu", "Mombasa", "Nakuru"), age == "All Ages", gender == "Total") |>
+  ggplot(aes(year, pop / 1e6, colour = county)) +
+  geom_line(linewidth = 1) +
+  labs(x = NULL, y = "People (millions)", colour = NULL) +
+  theme_minimal()
+```
+
+## Work out the dependency ratio
+
+This is how many children and older people there are for every 100 people of working age:
+
+```{r}
+young <- c("0-4", "5-9", "10-14")
+older <- c("65-69", "70-74", "75-79", "80+")
+
+pop5 |>
+  filter(county == "Kenya", gender == "Total", age != "All Ages") |>
+  summarise(
+    ratio = round(100 * sum(pop[age %in% c(young, older)]) / sum(pop[!age %in% c(young, older)])),
+    .by = year
+  )
+```
+
+It falls as there are fewer children for each adult.
+
+## See who moves where
+
+`CNMR` is the people who move in each year, less those who leave, for every 1,000 people:
+
+```{r, fig.alt="Bars of net migration. Kajiado gains the most people and Vihiga loses the most"}
+components |>
+  filter(component == "CNMR", year == "2020-25", county != "Kenya") |>
+  slice_max(abs(value), n = 12) |>
+  ggplot(aes(value, reorder(county, value), fill = value > 0)) +
+  geom_col(show.legend = FALSE) +
+  scale_fill_manual(values = c("#b8792a", "#0a6b3b")) +
+  labs(x = "People gained or lost each year, for every 1,000", y = NULL) +
+  theme_minimal()
+```
+
+## Put years side by side
+
+```{r}
+pop5 |>
+  filter(county %in% c("Garissa", "Mandera", "Wajir"), age == "All Ages", gender == "Total") |>
+  mutate(pop = round(pop)) |>
+  tidyr::pivot_wider(id_cols = county, names_from = year, values_from = pop)
+```
+
+## Save it for Excel
+
+```r
+write.csv(pop5, "kenya-population.csv", row.names = FALSE)
+```
+
+For an Excel file with a sheet for each table:
+
+```r
+writexl::write_xlsx(list(pop1 = pop1, pop5 = pop5, components = components), "kenya-population.xlsx")
+```
