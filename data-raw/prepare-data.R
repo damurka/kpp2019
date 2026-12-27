@@ -9,15 +9,16 @@
 #     checkpoints 2020, 2025, ..., 2045) + Table B underneath it
 #     (components of population change, 5-yr periods 2020-25, ..., 2041-45)
 #   - "<code>page2" / "<code>table 2"  Table C, part 1: 5-yr age groups,
-#     annual years 2020-2025
+#     annual years 2020-2025, with a second block underneath it for
+#     2026-2030
 #   - "<code>page4" / "<code>table 4"  Table C, part 2: 5-yr age groups,
 #     annual years 2030-2035
 #
-# The workbook has no annual data for 2026-2029 (there is no "page3"/"table
-# 3" sheet). Those four years are reconstructed by linear interpolation
-# between the 2025 and 2030 values, which is how the shipped `pop1` dataset
-# has always been built (verified against a prior version of data/pop1.rda:
-# the 2026-2029 figures matched round(interpolated) to the integer).
+# This script doesn't read the 2026-2030 block. It works out 2026-2029 by
+# linear interpolation between the 2025 and 2030 values, which is how KNBS
+# fills the years between its 5-yr checkpoints. The results were compared
+# with the workbook's own 2026-2030 block and agree in every cell, for Kenya
+# and all 47 counties.
 #
 # Population/value figures are kept at full decimal precision, exactly as
 # the source workbook stores them (these are fractional cohort-component
@@ -167,8 +168,9 @@ read_components_block <- function(sheet) {
 
 # Table C (annual) and Table A (checkpoint) are meant to agree exactly at
 # the years they share (2020/2025 for Table C part 1, 2030/2035 for part
-# 2). The source workbook has at least one cell where they don't (Busia,
-# age 80+, Female, 2030 - see NEWS.md); when that happens, Table A's figure
+# 2). The source workbook has one cell where they don't: Busia, age 80+,
+# Female, 2030, which is 3,120 on "40table 4" but 5,799 in Table A and in the
+# 2026-2030 block of "40table 2". When that happens, Table A's figure
 # is taken as authoritative and the Table C cell is overwritten with it, so
 # a single mis-keyed cell doesn't also poison the years interpolated from
 # it (2026-2029, in this case).
