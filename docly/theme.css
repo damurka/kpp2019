@@ -1,0 +1,28 @@
+/* Kenya's flag: black, red, white and green, as in the package's logo. */
+:root {
+  --accent: #0a6b3b; --bg: #fff; --text: #141414;
+  --red: #b9151f; --band: var(--bg);
+  --h1-size: 40px; --home-h2-size: 32px; --heading-weight: 750; --brand-size: 18px;
+  --hero-bg: #141414; --hero-text: #fff; --hero-link: #fff; --hero-button: #c81d28; --hero-button-text: #fff;
+  --hero-size: clamp(38px, 4.6vw, 60px);
+}
+:root[data-theme="dark"] { --bg: #111412; --hero-bg: #0a0c0b; }
+
+/* the flag's stripes along the top of the page */
+.header::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 5px;
+  background: linear-gradient(90deg, #141414 0 32%, #fff 0 34%, var(--red) 0 66%, #fff 0 68%, #0a6b3b 0);
+}
+:root[data-theme="dark"] .header::before { background: linear-gradient(90deg, #000 0 32%, #fff 0 34%, var(--red) 0 66%, #fff 0 68%, #0a6b3b 0); }
+.brand img { height: 34px; }
+
+/* the year in the banner's title is underlined in red */
+.hero-top h1 strong { font-weight: inherit; box-shadow: inset 0 -.16em #c81d28; }
+/* the growing bars sit on the banner, without a frame */
+.hero-top .hero-art img { border: 0; border-radius: 0; box-shadow: none; background: none; }
+
+/* the three figures */
+.full-page .facts strong { display: block; color: var(--link); font-size: 34px; font-weight: 750; line-height: 1.15; }
+
+/* notes in green rather than blue */
+.callout { --c: var(--accent); }

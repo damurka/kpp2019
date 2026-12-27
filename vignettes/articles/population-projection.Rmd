@@ -1,104 +1,127 @@
 ---
-title: "How Population Projections Are Done"
+title: How population projections are done
+description: How KNBS works out Kenya's future population from births, deaths and movement, with the cohort-component method.
 ---
 
 ```{r, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>"
-)
-```
-
-# Introduction to Population Projections
-
-Population projections are vital tools used to estimate future population sizes and compositions. These estimates help governments and organizations plan for infrastructure, healthcare, education, and other public services. The projections are based on current demographic trends such as birth rates, death rates, and migration patterns.
-
-This guide explains how population projections are done using the methods applied by the **Kenya National Bureau of Statistics (KNBS)**, with an emphasis on cohort-component methods. 
-
-# Key Inputs for Population Projections
-
-Population projections require several key demographic inputs:
-
-- **Base Population**: The population data from the most recent census, which serves as the starting point.
-- **Fertility Rates**: The number of births per woman within a certain age group.
-- **Mortality Rates**: The death rates by age and sex.
-- **Migration**: The movement of people in and out of the country (although Kenya’s projections often assume zero net migration).
-
-# Population Projection Formula
-
-The most common approach to projecting populations is the **cohort-component method**, which projects the population forward by age and sex cohorts. The formula for each cohort is as follows:
-
-\[
-P_{t+n} = P_t + B_t - D_t + M_t
-\]
-
-Where:
-
-  - \(P_{t+n}\) is the projected population at time \(t+n\).
-  - \(P_t\) is the current population at time \(t\).
-  - \(B_t\) is the number of births during the period.
-  - \(D_t\) is the number of deaths during the period.
-  - \(M_t\) is the net migration during the period (for Kenya, this is often assumed to be zero).
-
-### Births (B)
-\[
-B_t = \sum_{x} f_x P_{x,t}
-\]
-Where \(f_x\) is the fertility rate for women in age group \(x\), and \(P_{x,t}\) is the population of women in age group \(x\) at time \(t\).
-
-### Deaths (D)
-\[
-D_t = \sum_{x} m_x P_{x,t}
-\]
-Where \(m_x\) is the mortality rate for age group \(x\), and \(P_{x,t}\) is the population in age group \(x\) at time \(t\).
-
-### Migration (M)
-\[
-M_t = I_t - E_t
-\]
-Where \(I_t\) is the number of immigrants and \(E_t\) is the number of emigrants during the period.
-
-# Example: Kenya's Population Projections 2020-2045
-
-Using the cohort-component method, the **KNBS** has projected the following changes in Kenya's population from 2020 to 2045:
-
-- The total population is expected to grow from **48.8 million in 2020** to **70.2 million in 2045**.
-- The youth population (aged 15-24) is projected to grow from **10.4 million** in 2020 to **12.3 million** by 2045.
-- The number of older adults (aged 60 and above) is expected to increase dramatically from **2.7 million** to **6.4 million** by 2045.
-
-The chart below shows the projected total population in 5-year intervals:
-
-```{r, fig.alt="Kenya Population Projections (2020-2045)", warning=FALSE, message=FALSE, echo=FALSE}
-library(dplyr)
-library(tidyr)
-library(ggplot2)
+knitr::opts_chunk$set(fig.width = 7, fig.height = 4.2, message = FALSE, warning = FALSE)
 library(kpp2019)
-
-data('pop5')
-
-pop5 %>% 
-    filter(county == 'Kenya', gender == 'Total') %>% 
-    summarise(
-      `All Ages` = sum(ifelse(age == 'All Ages', pop, 0)),
-      `15-24` = sum(ifelse(age %in% c('15-19', '20-24'), pop, 0)),
-      `60+` = sum(ifelse(age %in% c('60-64', '65-69', '70-74', '75-79','80+'), pop, 0)),
-      .by = year
-    ) %>% 
-    pivot_longer(
-      cols = -year,
-      names_to = 'Age Groups'
-    ) %>% 
-    mutate(
-      value = value/1000000
-    ) %>% 
-    ggplot(aes(year, value, colour = `Age Groups`)) +
-      geom_line() +
-      labs(title = 'Kenya Population Projections (2020-2045)',
-           y = 'Population (Million)',
-           x = 'Year') +
-      theme_light()
+library(dplyr)
+library(ggplot2)
 ```
 
-# Conclusion
+Counties need to know how many people to plan for: how many children will need a school, and how many mothers a clinic. A **projection** works that out from what is known today.
 
-Population projections are essential for strategic planning and resource allocation. By projecting population growth and changes in demographics, governments and organizations can better prepare for the future. The methodology employed by **KNBS**, based on demographic data and the cohort-component method, provides a robust framework for making informed predictions about Kenya’s population in the coming decades.
+KNBS uses the **cohort-component method**. A cohort is a group of people born around the same time. The components are the three things that change its size.
+
+:::facts
+- **Births** add people at age 0
+- **Deaths** take people away at every age
+- **Migration** moves people in or out
+:::
+
+## Step by step
+
+```mermaid
+flowchart TD
+  A[People in 2020<br>by age and sex] --> B[Take away<br>deaths]
+  B --> C[Add people who move in,<br>take away those who leave]
+  C --> D[Everyone is<br>5 years older]
+  D --> E[Add the babies born<br>in those 5 years]
+  E --> F[People in 2025]
+  F -.->|Again, for 2030| B
+```
+
+Each round moves everybody up one age group. Someone in the `20-24` group in 2020 is in `25-29` in 2025.
+
+## In numbers
+
+$$
+P_{t+n} = P_t + B_t - D_t + M_t
+$$
+
+| | |
+|---|---|
+| $P_{t+n}$ | People at the end |
+| $P_t$ | People at the start |
+| $B_t$ | Births in those years |
+| $D_t$ | Deaths in those years |
+| $M_t$ | People who moved in, less those who left |
+
+You can check it with the package's own data. Start with 2025, and add what changes by 2030:
+
+```{r}
+start <- subset(pop5, county == "Kenya" & year == 2025 & age == "All Ages" & gender == "Total")$pop
+change <- subset(components, county == "Kenya" & year == "2026-30")
+part <- function(name) change$value[change$component == name]
+
+end <- start + part("Births") - part("Deaths") + part("Net Mig.")
+round(end)
+```
+
+That's the number in `pop5` for 2030:
+
+```{r}
+round(subset(pop5, county == "Kenya" & year == 2030 & age == "All Ages" & gender == "Total")$pop)
+```
+
+:::details Where do births and deaths come from?
+From rates, applied to each age group.
+
+**Births** depend on how many women there are at each age, and how many children women of that age have:
+
+$$
+B_t = \sum_{x} f_x P_{x,t}
+$$
+
+Here $f_x$ is the fertility rate for women in age group $x$, and $P_{x,t}$ is how many women there are in it.
+
+**Deaths** use the death rate at each age, $m_x$, for everybody:
+
+$$
+D_t = \sum_{x} m_x P_{x,t}
+$$
+
+**Migration** is people who arrive, less people who leave:
+
+$$
+M_t = I_t - E_t
+$$
+:::
+
+## What KNBS needs to begin
+
+| What | Where from |
+|---|---|
+| People by age and sex | The 2019 census |
+| Children per woman, by age | The census and surveys |
+| Deaths, by age and sex | The census and surveys |
+| Movement | Zero for the whole of Kenya. Between counties, people do move |
+
+## What came out
+
+```{r, echo = FALSE, fig.alt = "Three lines from 2020 to 2045. All ages rises from 49 to 70 million. Ages 15 to 24 stay near 10 to 12 million. Ages 60 and over rise from 2.7 to 6.4 million"}
+groups <- list(
+  "All ages" = "All Ages",
+  "15 to 24" = c("15-19", "20-24"),
+  "60 and over" = c("60-64", "65-69", "70-74", "75-79", "80+")
+)
+bind_rows(lapply(names(groups), function(g) {
+  pop5 |>
+    filter(county == "Kenya", gender == "Total", age %in% groups[[g]]) |>
+    summarise(pop = sum(pop) / 1e6, .by = year) |>
+    mutate(group = factor(g, names(groups)))
+})) |>
+  ggplot(aes(year, pop, colour = group)) +
+  geom_line(linewidth = 1) +
+  scale_colour_manual(values = c("#0a6b3b", "#b8792a", "#3d5a9e")) +
+  expand_limits(y = 0) +
+  labs(x = NULL, y = "People (millions)", colour = NULL) +
+  theme_minimal()
+```
+
+- Everyone: from **48.8 million** in 2020 to **70.2 million** in 2045
+- Young people aged 15 to 24: from **10.4** to **12.3 million**
+- People aged 60 or over: from **2.7** to **6.4 million**
+
+A projection is only as good as the rates it starts from. [What these numbers can't tell you](about-the-numbers.Rmd#what-they-cant-tell-you)
