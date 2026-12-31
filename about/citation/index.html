@@ -15,71 +15,11 @@
   <link rel="describedby" type="text/plain" href="/llms.txt">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Citation","description":"How to cite kpp2019 in your work.","url":"https://kpp2019.damurka.com/about/citation/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://kpp2019.damurka.com/#website","name":"kpp2019","url":"https://kpp2019.damurka.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kpp2019.damurka.com/"},{"@type":"ListItem","position":2,"name":"About","item":"https://kpp2019.damurka.com/about/"},{"@type":"ListItem","position":3,"name":"Citation","item":"https://kpp2019.damurka.com/about/citation/"}]}]}</script>
   <link rel="icon" href="/man/figures/logo.png">
-  <script>window.__DOCLY__ = {"title":"kpp2019","accentColor":null,"theme":"system","themePreset":"default","headerLinks":[{"text":"GitHub","url":"https://github.com/damurka/kpp2019","primary":false,"icon":"github"},{"text":"CRAN","url":"https://CRAN.R-project.org/package=kpp2019","primary":false,"icon":"cran"}],"helpLinks":[{"text":"Report a problem","url":"https://github.com/damurka/kpp2019/issues"}],"footerText":"By [David Kariuki](about/authors.md) · [CC BY 4.0](about/license.md) license · [Cite this package](about/citation.md) · [Code of conduct](about/code-of-conduct.md)","signInUrl":null,"signUpUrl":null,"locales":null,"versionLabel":"0.0.1.9000","logoUrl":"/man/figures/logo.png","faviconUrl":null,"languages":["curl","csharp","javascript","python","go","java","php","ruby","kotlin","swift","rust","powershell"],"enableTryIt":true,"tryItPosition":"right","askAi":null,"openInAi":false,"feedback":null,"guidesRoute":"","prefixDefaultLocale":false,"allowHtml":false,"tocPlacement":"aside","pageLinks":true,"responseObjects":"link","responses":"list","mermaidUrl":null,"editUrl":null,"apiReferenceUrl":null,"llmsInstructions":null,"contentSignal":null,"personalize":null,"oauth":{"clientId":null,"scopes":[],"usePkce":true,"additionalQueryParameters":{}},"serverUrl":null,"splitPages":null,"docsRoot":"","currentDocument":"docs","documents":[{"name":"docs","specUrl":"/specs/docs.json"}],"locale":null,"page":{"kind":"guide","route":"about/citation","target":null,"searchUrl":"/search.json","searchHint":"Search the docs…"}};</script>
-  <script>
-    // Apply the theme (and a collapsed guides sidebar) before first paint so server-rendered pages don't flash.
-    (function () {
-      var c = window.__DOCLY__ || {}, d = document.documentElement, t = null;
-      try { t = localStorage.getItem("docly:theme"); if (localStorage.getItem("docly:sidebar") === "collapsed") d.classList.add("side-collapsed"); } catch (e) {}
-      t = t || c.theme;
-      if (!t || t === "system") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      d.setAttribute("data-theme", t);
-      if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
-    })();
-  </script>
-  <link rel="stylesheet" href="/_assets/styles.css?v=5E02ECC8A9840451">
-  <style id="site-css">/* Kenya's flag: black, red, white and green, as in the package's logo. */
-:root {
-  --accent: #0a6b3b; --bg: #fff; --text: #141414;
-  --red: #b9151f; --band: var(--bg);
-  --h1-size: 40px; --home-h2-size: 32px; --heading-weight: 750; --brand-size: 18px;
-  --hero-bg: #141414; --hero-text: #fff; --hero-link: #fff; --hero-button: #c81d28; --hero-button-text: #fff;
-  --hero-size: clamp(38px, 4.6vw, 60px);
-}
-:root[data-theme="dark"] { --bg: #111412; --hero-bg: #0a0c0b; }
-
-/* the flag's stripes along the top of the page */
-.header::before {
-  content: ""; position: absolute; inset: 0 0 auto; height: 5px;
-  background: linear-gradient(90deg, #141414 0 32%, #fff 0 34%, var(--red) 0 66%, #fff 0 68%, #0a6b3b 0);
-}
-:root[data-theme="dark"] .header::before { background: linear-gradient(90deg, #000 0 32%, #fff 0 34%, var(--red) 0 66%, #fff 0 68%, #0a6b3b 0); }
-.brand img { height: 34px; }
-
-/* the year in the banner's title is underlined in red */
-.hero-top h1 strong { font-weight: inherit; box-shadow: inset 0 -.16em #c81d28; }
-/* the growing bars sit on the banner, without a frame */
-.hero-top .hero-art img { border: 0; border-radius: 0; box-shadow: none; background: none; }
-
-/* the three figures */
-.full-page .facts strong { display: block; color: var(--link); font-size: 34px; font-weight: 750; line-height: 1.15; }
-
-/* notes in green rather than blue */
-.callout { --c: var(--accent); }
-</style>
-  <script>
-    // The site's colours. Those it set only for the light theme get a dark version, in a style before the site's own
-    // CSS, so any dark colour set there wins.
-    (function () {
-      var accent = (window.__DOCLY__ || {}).accentColor, site = document.getElementById("site-css"), d = document.documentElement, css = getComputedStyle(d);
-      if (!accent && !site.textContent) return;
-      var own = site.parentNode.insertBefore(document.createElement("style"), site), theme = d.getAttribute("data-theme");
-      own.textContent = ":root {} :root[data-theme=dark] {}";
-      var light = own.sheet.cssRules[0].style, dark = own.sheet.cssRules[1].style;
-      function read() { return ["--accent", "--bg", "--text"].map(function (name) { return css.getPropertyValue(name).trim(); }); }
-      d.setAttribute("data-theme", "light");
-      site.sheet.disabled = true; var before = read(); site.sheet.disabled = false;
-      if (accent) light.setProperty("--accent", accent);
-      var now = read();
-      d.setAttribute("data-theme", theme);
-      var can = window.CSS && CSS.supports("color", "oklch(from red l c h)");
-      if (now[0] !== before[0]) dark.setProperty("--accent", can ? "oklch(from " + now[0] + " max(l, .74) min(c, .16) h)" : now[0]);
-      if (can && (now[1] !== before[1] || now[2] !== before[2])) {
-        dark.setProperty("--bg", "oklch(from " + now[2] + " .18 min(c, .035) h)");
-        dark.setProperty("--text", "oklch(from " + now[2] + " .93 min(c, .012) h)");
-      }
-    })();
-  </script>
+  <script id="docly-config" type="application/json">{"title":"kpp2019","accentColor":null,"theme":"system","themePreset":"default","headerLinks":[{"text":"GitHub","url":"https://github.com/damurka/kpp2019","primary":false,"icon":"github"},{"text":"CRAN","url":"https://CRAN.R-project.org/package=kpp2019","primary":false,"icon":"cran"}],"helpLinks":[{"text":"Report a problem","url":"https://github.com/damurka/kpp2019/issues"}],"footerText":"By [David Kariuki](about/authors.md) · [CC BY 4.0](about/license.md) license · [Cite this package](about/citation.md) · [Code of conduct](about/code-of-conduct.md)","signInUrl":null,"signUpUrl":null,"locales":null,"versionLabel":"0.0.1.9000","logoUrl":"/man/figures/logo.png","faviconUrl":null,"languages":["curl","csharp","javascript","python","go","java","php","ruby","kotlin","swift","rust","powershell"],"enableTryIt":true,"tryItPosition":"right","askAi":null,"openInAi":false,"feedback":null,"guidesRoute":"","prefixDefaultLocale":false,"allowHtml":false,"tocPlacement":"aside","pageLinks":true,"responseObjects":"link","responses":"list","mermaidUrl":null,"editUrl":null,"apiReferenceUrl":null,"llmsInstructions":null,"contentSignal":null,"personalize":null,"oauth":{"clientId":null,"scopes":[],"usePkce":true,"additionalQueryParameters":{}},"serverUrl":null,"splitPages":null,"docsRoot":"","currentDocument":"docs","documents":[{"name":"docs","specUrl":"/specs/docs.json"}],"locale":null,"page":{"kind":"guide","route":"about/citation","target":null,"searchUrl":"/search.json","searchHint":"Search the docs…"}}</script>
+  <script src="/_assets/start.js?v=1D6935D8F76B5C56"></script>
+  <link id="docly-css" rel="stylesheet" href="/_assets/styles.css?v=E49C70C964076419">
+  <link id="site-css" rel="stylesheet" href="/_assets/site.css?v=cf3ed28d">
+  <script src="/_assets/colours.js?v=C9548CE3518A60CB"></script>
   
 </head>
 <body>
@@ -149,8 +89,8 @@
           
         </div></aside>
       </div></main></div>
-  <script src="/_assets/core-text.js?v=6095F6AC8C6E5517"></script>
-  <script src="/_assets/core.js?v=43B3150559BE59DB"></script>
-  <script src="/_assets/app.js?v=C5BB29BB9018F4A0"></script>
+  <script src="/_assets/core-text.js?v=891B9F4EB1F420BB"></script>
+  <script src="/_assets/core.js?v=5AF5A2967223BB0E"></script>
+  <script src="/_assets/app.js?v=FBDF5B5180BDA76B"></script>
 </body>
 </html>
